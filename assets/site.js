@@ -178,11 +178,16 @@
 
   /* Equal card heights within each card row, across the whole site */
   safe(function () {
-    function cardUnit(img) {
+    var SECTIONS = ["Our Attorneys Section", "Blog Section", "Case Results Section", "Case Result Filter Section", "Why Choose Us Section", "No Win No Fee Section", "Review Section", "Responsive Review Slider Section", "Community Section"];
+    function isVariant(el) {
+      return el.classList && (el.classList.contains("ssr-variant") || Array.prototype.some.call(el.classList, function (c) { return c.indexOf("hidden-") === 0; }));
+    }
+    function cardUnit(img, section) {
       var n = img;
-      for (var i = 0; i < 9 && n && n.parentElement; i++) {
+      for (var i = 0; i < 10 && n && n.parentElement && n !== section; i++) {
         var p = n.parentElement;
-        var sibs = Array.prototype.filter.call(p.children, function (c) { return c.querySelector && c.querySelector("img"); });
+        if (isVariant(n)) { n = p; continue; }
+        var sibs = Array.prototype.filter.call(p.children, function (c) { return !isVariant(c) && c.querySelector && c.querySelector("img"); });
         if (sibs.length >= 3) return n;
         n = p;
       }
@@ -190,13 +195,17 @@
     }
     function equalize() {
       var groups = {};
-      document.querySelectorAll("img").forEach(function (img) {
-        if (img.classList.contains("bh-logo") || img.classList.contains("bh-logo-header")) return;
-        var u = cardUnit(img);
-        if (!u || !u.parentElement) return;
-        var key = u.parentElement;
-        if (!groups[key]) groups[key] = { parent: key, units: [] };
-        if (groups[key].units.indexOf(u) === -1) groups[key].units.push(u);
+      SECTIONS.forEach(function (name) {
+        document.querySelectorAll('[data-framer-name="' + name + '"]').forEach(function (section) {
+          section.querySelectorAll("img").forEach(function (img) {
+            if (img.classList.contains("bh-logo") || img.classList.contains("bh-logo-header")) return;
+            var u = cardUnit(img, section);
+            if (!u || !u.parentElement || isVariant(u)) return;
+            var key = u.parentElement;
+            if (!groups[key]) groups[key] = { parent: key, units: [] };
+            if (groups[key].units.indexOf(u) === -1) groups[key].units.push(u);
+          });
+        });
       });
       Object.keys(groups).forEach(function (k) {
         var units = groups[k].units.filter(function (u) { return u.offsetParent !== null && u.offsetHeight > 0; });
@@ -206,9 +215,7 @@
         units.forEach(function (u) { max = Math.max(max, u.offsetHeight); });
         if (max > 0) units.forEach(function (u) {
           u.style.minHeight = max + "px";
-          u.style.display = "flex";
-          u.style.flexDirection = "column";
-          if (u.children.length === 1) { u.children[0].style.flex = "1 1 auto"; u.children[0].style.height = "100%"; }
+          if (u.children.length === 1) u.children[0].style.minHeight = max + "px";
         });
       });
       // practice items (text rows with hover images)
