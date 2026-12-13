@@ -169,6 +169,33 @@
     });
   });
 
+  // Practice hover image swap (desktop large image follows hovered area)
+  safe(function () {
+    if (window.innerWidth < 810) return;
+    var sec = document.querySelector('[data-framer-name="Practice Areas Section"]') || document.querySelector('[data-framer-name="Practice Area Section"]');
+    if (!sec) return;
+    var big = sec.querySelector('img[alt="Courts of Pakistan"]');
+    if (!big) return;
+    var links = sec.querySelectorAll('a[href*="service="]');
+    links.forEach(function (a) {
+      var img = a.querySelector("img");
+      if (!img) return;
+      a.addEventListener("mouseenter", function () {
+        if (big.getAttribute("src") !== img.getAttribute("src")) {
+          big.style.transition = "opacity .35s ease";
+          big.style.opacity = "0.35";
+          var src = img.getAttribute("src");
+          var alt = img.getAttribute("alt") || "";
+          setTimeout(function () {
+            big.setAttribute("src", src);
+            big.setAttribute("alt", alt);
+            big.style.opacity = "1";
+          }, 160);
+        }
+      });
+    });
+  });
+
   /* Footer practice items navigate */
   safe(function () {
     document.addEventListener("click", function (e) {
