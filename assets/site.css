@@ -24,6 +24,7 @@
 [data-framer-name="Process Section"] *{opacity:1 !important;transform:none !important}
 [data-framer-name$="Section"] p{width:100% !important;max-width:calc(100vw - 44px) !important;overflow-wrap:break-word !important;white-space:normal !important}
 p span{display:inline !important}
+span{white-space:normal !important}
 [data-framer-name="Process Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name="Blog Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name$="Section"] div{max-width:100% !important}
