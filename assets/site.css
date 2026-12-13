@@ -34,8 +34,9 @@
 .framer-y1JF0{height:auto !important}
 /* footer columns wrap instead of overlapping */
 [data-framer-name="Footer Top"]{display:flex !important;flex-wrap:wrap !important;gap:40px !important}
-[data-framer-name="Footer Top Right"]{flex:1 1 520px !important;min-width:520px !important;display:flex !important;gap:32px !important;flex-wrap:wrap !important}
-[data-framer-name="Footer Menu Block"]{flex:1 1 160px !important;min-width:160px !important}
+[data-framer-name="Footer Top Right"]{flex:1 1 auto !important;min-width:0 !important;width:auto !important;overflow:visible !important;display:flex !important;gap:32px !important;flex-wrap:wrap !important}
+[data-framer-name="Footer Menu Block"]{flex:1 1 180px !important;min-width:180px !important;width:auto !important;overflow:visible !important}
+[data-framer-name="Footer Menu Block"] ul,[data-framer-name="Footer Menu Block"] li,[data-framer-name="Footer Menu Block"] a,[data-framer-name="Footer Menu Block"] div{width:100% !important;min-width:0 !important;overflow:visible !important;white-space:normal !important}
 [data-framer-name*="Footer"] p,[data-framer-name*="Footer"] a{font-size:15px !important;line-height:1.5 !important;white-space:normal !important;overflow:visible !important}
 @media (max-width:809px){[data-framer-name="Footer Top Right"]{min-width:0 !important}}
 /* buttons sized to their text so labels never clip */
