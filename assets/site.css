@@ -24,5 +24,17 @@
 [data-framer-name*="Attorney"] p,[data-framer-name*="attorney"] p{white-space:normal !important}
 .bh-field{display:block;width:100%}
 /* star rating graphics are template decoration, guidance cards carry no ratings */
-[aria-label*="star" i],[aria-label*="Star" i]{display:none !important}
+[aria-label*="star" i],[aria-label*="Star" i],div[title="5 out of 5 stars"]{display:none !important}
+/* inner page banner headings (Framer dynamic title needs its runtime for sizing) */
+[data-framer-name="Dynamic Styled Title Native Font"] h1{font-family:"Instrument Serif",serif !important;font-size:64px !important;line-height:1.12 !important;color:var(--bh-navy) !important;font-weight:400 !important}
+@media (max-width:809px){[data-framer-name="Dynamic Styled Title Native Font"] h1{font-size:40px !important}}
+/* advocate card labels never clip at the card edge */
+[data-framer-name*="Attorney"] p{line-height:1.3 !important;padding-bottom:2px}
+/* footer columns wrap instead of overlapping */
+[data-framer-name="Footer Top"]{flex-wrap:wrap !important}
+[data-framer-name*="Footer"]{min-width:0 !important}
+/* form fields always render as usable boxes */
+form label{display:block !important}
+form input,form select,form textarea{min-height:50px !important;width:100% !important}
+.bh-field{display:block;width:100%}
 @media (max-width:809px){.bh-logo{height:48px;width:48px}.bh-logo-header{height:42px;width:42px}.bh-wa span{display:none}.bh-wa{padding:14px}}

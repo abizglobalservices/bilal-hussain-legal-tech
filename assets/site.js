@@ -110,8 +110,13 @@
       title.style.cursor = "pointer";
       content.style.transition = "opacity .4s ease";
       function setOpen(open) {
-        content.style.display = open ? "" : "none";
+        content.style.display = open ? "block" : "none";
+        content.style.height = open ? "auto" : "0";
+        content.style.maxHeight = open ? "none" : "0";
+        content.style.overflow = open ? "visible" : "hidden";
         content.style.opacity = open ? "1" : "0";
+        content.style.transform = "none";
+        content.style.filter = "none";
         item.dataset.bhOpen = open ? "1" : "";
       }
       setOpen(i === 0);
@@ -152,16 +157,35 @@
         if (i.type === "email") emailI = i;
       });
       if (!existingSelect && matter && matter.parentNode) {
-        var wrapS = document.createElement("div"); wrapS.className = "bh-field";
-        matter.parentNode.insertBefore(wrapS, matter); wrapS.appendChild(select);
+        var selLabel0 = matter.closest("label");
+        if (selLabel0) {
+          var selLabel = selLabel0.cloneNode(true);
+          var oldInput = selLabel.querySelector("input");
+          select.className = (oldInput ? oldInput.className : "framer-form-input") + " bh-select";
+          if (oldInput) oldInput.parentNode.replaceChild(select, oldInput); else selLabel.appendChild(select);
+          selLabel0.parentNode.insertBefore(selLabel, selLabel0);
+        } else {
+          var wrapS = document.createElement("div"); wrapS.className = "bh-field";
+          matter.parentNode.insertBefore(wrapS, matter); wrapS.appendChild(select);
+        }
       }
       if (!emailI && matter && matter.parentNode) {
-        emailI = document.createElement("input");
-        emailI.type = "email"; emailI.name = "Email"; emailI.placeholder = "Email (optional)";
-        emailI.className = matter.className || "framer-form-input";
-        var wrapE = document.createElement("div"); wrapE.className = "bh-field";
-        matter.parentNode.insertBefore(wrapE, matter.nextSibling); wrapE.appendChild(emailI);
+        var matterLabel = matter.closest("label");
+        if (matterLabel) {
+          var emailLabel = matterLabel.cloneNode(true);
+          emailI = emailLabel.querySelector("input");
+          emailI.type = "email"; emailI.name = "Email"; emailI.placeholder = "Email (optional)"; emailI.removeAttribute("required"); emailI.value = "";
+          matterLabel.parentNode.insertBefore(emailLabel, matterLabel.nextSibling);
+        } else {
+          emailI = document.createElement("input");
+          emailI.type = "email"; emailI.name = "Email"; emailI.placeholder = "Email (optional)";
+          emailI.className = matter.className || "framer-form-input";
+          var wrapE = document.createElement("div"); wrapE.className = "bh-field";
+          matter.parentNode.insertBefore(wrapE, matter.nextSibling); wrapE.appendChild(emailI);
+        }
       }
+      form.style.height = "auto";
+      form.style.overflow = "visible";
       // fields must never stay hidden behind appear states
       form.querySelectorAll("input,select,textarea,button").forEach(function (el) {
         el.style.opacity = "1"; el.style.visibility = "visible"; el.style.display = el.tagName === "INPUT" && el.type === "hidden" ? "none" : "";
@@ -189,40 +213,42 @@
     });
   });
 
-  /* Amnesty filters: matched by visible text, no build-time tags needed */
+  /* Amnesty filters: matched by normalized visible text on smallest elements */
   safe(function () {
-    var LABELS = { "all": "all", "amnesty steps": "steps", "fia matters": "fia", "overseas": "overseas", "documents": "documents" };
-    var chips = [];
-    document.querySelectorAll("p,span,div,a").forEach(function (el) {
-      var t = (el.textContent || "").trim().toLowerCase();
-      if (LABELS.hasOwnProperty(t) && el.children.length === 0) chips.push(el);
-    });
+    function normT(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    var LABELS = { "all": "all", "amnestysteps": "steps", "fiamatters": "fia", "overseas": "overseas", "documents": "documents" };
+    function smallestByText(map) {
+      var out = [];
+      document.querySelectorAll("p,span,div,a,li").forEach(function (el) {
+        var t = normT(el.textContent);
+        if (!map.hasOwnProperty(t)) return;
+        var hasSameChild = false;
+        el.querySelectorAll("p,span,div,a,li").forEach(function (c) { if (normT(c.textContent) === t) hasSameChild = true; });
+        if (!hasSameChild) out.push(el);
+      });
+      return out;
+    }
+    var chips = smallestByText(LABELS);
     if (!chips.length) return;
     function cardOf(el) {
       var n = el;
-      for (var i = 0; i < 8 && n; i++) {
+      for (var i = 0; i < 10 && n; i++) {
         n = n.parentElement;
+        if (n && n.getAttribute && n.getAttribute("data-cat")) return n;
         if (n && Array.prototype.some.call(n.classList || [], function (c) { return c.slice(-10) === "-container"; })) return n;
       }
       return null;
     }
+    var CARDS = { "step1": "steps", "step2": "steps", "step3": "documents", "step4": "documents", "ecl": "fia", "visa": "overseas" };
     var cards = [];
-    document.querySelectorAll("p,span,div").forEach(function (el) {
-      var t = (el.textContent || "").trim();
-      var cat = null;
-      if (/^Step [12]$/.test(t)) cat = "steps";
-      else if (/^Step [34]$/.test(t)) cat = "documents";
-      else if (t === "ECL") cat = "fia";
-      else if (t === "Visa") cat = "overseas";
-      if (cat && el.children.length === 0) {
-        var c = cardOf(el);
-        if (c && !cards.some(function (x) { return x.el === c; })) cards.push({ el: c, cat: cat });
-      }
+    smallestByText(CARDS).forEach(function (el) {
+      var c = cardOf(el);
+      if (c && !cards.some(function (x) { return x.el === c; })) cards.push({ el: c, cat: (c.getAttribute && c.getAttribute("data-cat")) || CARDS[normT(el.textContent)] });
     });
     chips.forEach(function (chip) {
       chip.style.cursor = "pointer";
       chip.addEventListener("click", function () {
-        var f = LABELS[(chip.textContent || "").trim().toLowerCase()];
+        var f = LABELS[normT(chip.textContent)];
         chips.forEach(function (c) { c.classList.remove("bh-chip-active"); });
         chip.classList.add("bh-chip-active");
         cards.forEach(function (card) {
