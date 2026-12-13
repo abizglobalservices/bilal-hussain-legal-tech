@@ -50,19 +50,24 @@
       if (item.spans) item.spans.forEach(function (sp, i) { reveal(sp, i * 45); });
       else reveal(item.el, 0);
     }
+    function rectOf(item) {
+      var r = item.el.getBoundingClientRect();
+      if (r.height === 0 && r.width === 0 && item.spans && item.spans.length) r = item.spans[0].getBoundingClientRect();
+      return r;
+    }
     function check() {
       var vh = window.innerHeight || document.documentElement.clientHeight;
       var now = Date.now();
       pending.forEach(function (item) {
         if (item.done) return;
-        var r = item.el.getBoundingClientRect();
+        var r = rectOf(item);
         if (r.height === 0 && r.width === 0) return; // hidden variant
         var inView = r.bottom > 0 && r.top < vh;
         if (!inView) return;
         if (!item.seenAt) item.seenAt = now;
         if (item.card) {
-          if (fullyInView(item.el)) show(item);
-          else if (now - item.seenAt > 2500) show(item); // seen long enough, never leave blank
+          if (fullyInView(item.el) || fullyInView(item.spans && item.spans[0] ? item.spans[0] : item.el)) show(item);
+          else if (now - item.seenAt > 1500) show(item); // seen long enough, never leave blank
         } else if (r.top < vh * 0.92) show(item);
       });
     }
@@ -79,7 +84,7 @@
       var vh = window.innerHeight || document.documentElement.clientHeight;
       pending.forEach(function (item) {
         if (item.done) return;
-        var r = item.el.getBoundingClientRect();
+        var r = rectOf(item);
         if ((r.height || r.width) && r.bottom > 0 && r.top < vh) show(item);
       });
     }, 15000);
@@ -280,9 +285,20 @@
       chip.style.cursor = "pointer";
       chip.addEventListener("click", function () {
         var f = LABELS[normT(chip.textContent)];
-        chips.forEach(function (c) { c.classList.remove("bh-chip-active"); pillOf(c).classList.remove("bh-chip-active"); });
+        chips.forEach(function (c) {
+          c.classList.remove("bh-chip-active");
+          var p0 = pillOf(c);
+          p0.classList.remove("bh-chip-active");
+          p0.style.background = "";
+          p0.style.color = "";
+          c.style.color = "";
+        });
         chip.classList.add("bh-chip-active");
-        pillOf(chip).classList.add("bh-chip-active");
+        var pill = pillOf(chip);
+        pill.classList.add("bh-chip-active");
+        pill.style.background = "rgb(219,141,20)";
+        pill.style.color = "#fff";
+        chip.style.color = "#fff";
         var shown = 0;
         cards.forEach(function (card) {
           var show = f === "all" || card.cat === f || (f === "steps" && card.cat === "documents");
@@ -334,7 +350,7 @@
     if (desktop && !reduced) {
       wrap = document.createElement("div");
       wrap.className = "bh-pin-wrap";
-      wrap.style.height = "260vh";
+      wrap.style.height = "190vh";
       section.parentNode.insertBefore(wrap, section);
       wrap.appendChild(section);
       section.classList.add("bh-pinned");
