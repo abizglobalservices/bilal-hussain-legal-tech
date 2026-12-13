@@ -176,6 +176,66 @@
     });
   });
 
+  /* Equal card heights within each card row, across the whole site */
+  safe(function () {
+    function cardUnit(img) {
+      var n = img;
+      for (var i = 0; i < 9 && n && n.parentElement; i++) {
+        var p = n.parentElement;
+        var sibs = Array.prototype.filter.call(p.children, function (c) { return c.querySelector && c.querySelector("img"); });
+        if (sibs.length >= 3) return n;
+        n = p;
+      }
+      return null;
+    }
+    function equalize() {
+      var groups = {};
+      document.querySelectorAll("img").forEach(function (img) {
+        if (img.classList.contains("bh-logo") || img.classList.contains("bh-logo-header")) return;
+        var u = cardUnit(img);
+        if (!u || !u.parentElement) return;
+        var key = u.parentElement;
+        if (!groups[key]) groups[key] = { parent: key, units: [] };
+        if (groups[key].units.indexOf(u) === -1) groups[key].units.push(u);
+      });
+      Object.keys(groups).forEach(function (k) {
+        var units = groups[k].units.filter(function (u) { return u.offsetParent !== null && u.offsetHeight > 0; });
+        if (units.length < 2) return;
+        units.forEach(function (u) { u.style.minHeight = ""; u.style.height = ""; });
+        var max = 0;
+        units.forEach(function (u) { max = Math.max(max, u.offsetHeight); });
+        if (max > 0) units.forEach(function (u) {
+          u.style.minHeight = max + "px";
+          u.style.display = "flex";
+          u.style.flexDirection = "column";
+          if (u.children.length === 1) { u.children[0].style.flex = "1 1 auto"; u.children[0].style.height = "100%"; }
+        });
+      });
+      // practice items (text rows with hover images)
+      var rows = {};
+      document.querySelectorAll('[id^="practice-area-item-"]').forEach(function (el) {
+        if (!el.parentElement) return;
+        var key = el.parentElement;
+        if (!rows[key]) rows[key] = { parent: key, units: [] };
+        rows[key].units.push(el);
+      });
+      Object.keys(rows).forEach(function (k) {
+        var units = rows[k].units.filter(function (u) { return u.offsetParent !== null && u.offsetHeight > 0; });
+        if (units.length < 2) return;
+        units.forEach(function (u) { u.style.minHeight = ""; });
+        var max = 0;
+        units.forEach(function (u) { max = Math.max(max, u.offsetHeight); });
+        if (max > 0) units.forEach(function (u) { u.style.minHeight = max + "px"; });
+      });
+    }
+    equalize();
+    setTimeout(equalize, 800);
+    setTimeout(equalize, 2500);
+    var rT;
+    window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(equalize, 200); });
+    window.addEventListener("load", equalize);
+  });
+
   /* Enquiry forms -> WhatsApp (capture phase, before any other handler) */
   safe(function () {
     var AREAS = ["FIA Matters", "NCCIA (Cyber Crime) Matters", "Overseas Legal Issues", "Family Matters", "Criminal Matters", "Civil Matters", "Service Matters", "Revenue Matters", "Banking Matters", "Taxation Matters", "Amnesty & Immigration", "Other"];
