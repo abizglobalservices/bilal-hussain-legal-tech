@@ -35,7 +35,7 @@ p,h1,h2,h3{overflow-wrap:break-word !important;max-width:100% !important}
 [data-framer-name="Responsive Review Slider Section"] .framer-1yt63n9-container div{height:auto !important;overflow:visible !important}
 [data-framer-name="Blog Section"] .framer-1hydkfk{display:flex !important;flex-direction:column !important;gap:20px !important}
 [data-framer-name="Blog Section"] .framer-1hydkfk>*{width:100% !important;max-width:100% !important}
-.bh-footer-biglogo-img{height:140px;width:140px;min-width:140px}
+.bh-footer-biglogo-img{height:140px !important;width:140px !important;min-width:140px}
 .bh-footer-biglogo{padding:36px 16px 20px}
 [data-framer-name="Footer Top"]{flex-direction:column !important;gap:28px !important;width:100% !important}
 [data-framer-name="Footer Top Right"]{flex-direction:column !important;gap:24px !important;width:100% !important}
@@ -88,7 +88,7 @@ p.framer-text{overflow:visible !important}
 [data-bh-open="1"]{height:auto !important;overflow:visible !important}
 /* big footer logo block */
 .bh-footer-biglogo{display:flex;flex-direction:column;align-items:center;gap:14px;padding:56px 20px 28px;width:100%}
-.bh-footer-biglogo-img{height:200px;width:200px;min-width:200px;flex:none;border-radius:50%;object-fit:cover;display:block}
+.bh-footer-biglogo-img{height:200px !important;width:200px !important;min-width:200px;aspect-ratio:1/1;flex:none;border-radius:50%;object-fit:cover;display:block}
 .bh-footer-biglogo-name{font-family:"Instrument Serif",serif;font-size:clamp(28px,4.5vw,54px);letter-spacing:2px;color:rgb(0,45,92);text-align:center;line-height:1.1}
 @media (max-width:809px){.bh-footer-biglogo-img{height:140px;width:140px}}
 
