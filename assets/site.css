@@ -1,0 +1,25 @@
+/* Bilal Hussain Legal Tech: animation + interaction layer over copied Framer code system */
+:root{--bh-navy:#002d5c;--bh-gold:#db8d14}
+.bh-logo{height:52px;width:52px;border-radius:50%;object-fit:cover;display:block}
+.bh-wa{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-family:Satoshi,Inter,sans-serif;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 10px 28px rgba(0,45,92,.28);transition:transform .25s ease,box-shadow .25s ease}
+.bh-wa:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,45,92,.32)}
+.bh-counter{font-variant-numeric:tabular-nums}
+/* Reveal: JS adds .bh-in; initial states come from copied inline styles */
+.bh-reveal{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.bh-reveal.bh-in{opacity:1 !important;transform:none !important}
+/* FAQ */
+.bh-faq-content{transition:opacity .45s ease}
+.bh-faq-closed .bh-faq-content{display:none}
+.bh-faq-title{cursor:pointer}
+/* Form select to match Framer inputs */
+.bh-select{width:100%;background:#f8fafd;border:1px solid rgba(0,45,92,.15);border-radius:10px;padding:14px 16px;font-family:Satoshi,Inter,sans-serif;font-size:16px;color:var(--bh-navy);margin:6px 0}
+.bh-form-note{font-family:Satoshi,Inter,sans-serif;font-size:14px;color:rgba(0,45,92,.65);text-align:center;margin-top:10px}
+/* Mobile menu open state */
+.bh-menu-open{display:flex !important;flex-direction:column !important}
+/* Practice rows hover lift (keeps copied border system) */
+[id^="practice-area-item-"] a{transition:background-color .35s ease,transform .35s ease}
+[id^="practice-area-item-"] a:hover{background-color:rgba(219,141,20,.08) !important}
+/* Filter chips active */
+.bh-chip-active{background:var(--bh-navy) !important;color:#fff !important}
+.bh-card-hidden{display:none !important}
+@media (max-width:809px){.bh-logo{height:44px;width:44px}.bh-wa span{display:none}.bh-wa{padding:14px}}
