@@ -99,6 +99,8 @@ p.framer-text{overflow:visible !important}
 [data-framer-name="Our Attorneys Section"]{padding-top:48px !important}
 [data-framer-name="Blog Bottom Block"]{overflow:visible !important;width:100%}
 [data-framer-name="Sub Title Block"]{overflow:visible !important}
+[data-framer-name="Sub Title Block"] p,[data-framer-name="Sub Title Block"] span{white-space:nowrap !important}
+[data-framer-name="Sub Title Block"]>div,[data-framer-name="Sub Title Block"] .ssr-variant>div{width:max-content !important;max-width:100% !important}
 [data-framer-name="Top Overlay"],[data-framer-name="Bottom Overlay"]{display:none !important}
 [data-framer-name="Our Attorneys Bottom Block"] [data-framer-name="Title"]{min-height:66px !important}
 [data-framer-name="Our Attorneys Bottom Block"] .framer-12y4fl1>a{display:flex !important}
