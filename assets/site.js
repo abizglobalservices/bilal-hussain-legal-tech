@@ -9,12 +9,13 @@
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn(e); } }
 
   function reveal(el, delay) {
+    if (!el.getClientRects().length) return;
     var mobile = window.innerWidth <= 809;
     if (mobile) {
-      el.style.filter = "none";
-      el.style.transition = "opacity .4s " + EASE + " " + (delay || 0) + "ms, transform .4s " + EASE + " " + (delay || 0) + "ms";
+      el.style.transition = "opacity .45s " + EASE + " " + (delay || 0) + "ms, transform .45s " + EASE + " " + (delay || 0) + "ms, filter .45s " + EASE + " " + (delay || 0) + "ms";
       el.style.opacity = "1";
       el.style.transform = "none";
+      el.style.filter = "none";
       return;
     }
     var dur = ".9s";
@@ -63,7 +64,7 @@
         // so paragraph lines align cleanly (inline-block spans leave ragged gaps)
         setTimeout(function () {
           item.spans.forEach(function (sp) {
-            sp.style.display = "inline";
+            if (sp.getClientRects().length) sp.style.display = "inline";
             sp.style.transform = "none";
           });
         }, item.spans.length * STAG + 1000);
