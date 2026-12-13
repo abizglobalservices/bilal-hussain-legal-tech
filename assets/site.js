@@ -204,12 +204,22 @@
             k.style.maxWidth = "320px";
             k.style.margin = "0 auto";
             k.style.opacity = "1";
+            k.style.whiteSpace = "normal";
+            k.querySelectorAll("*").forEach(function (d) {
+              d.style.whiteSpace = "normal";
+              d.style.maxWidth = "100%";
+              d.style.opacity = "1";
+            });
             wrap.appendChild(k);
           });
           track.appendChild(wrap);
         }
         var holder = track.parentElement;
         if (holder) { holder.style.height = "auto"; holder.style.overflow = "visible"; }
+        bb.style.height = "auto";
+        bb.style.overflow = "visible";
+        var cont = bb.querySelector(".framer-1atygnk-container");
+        if (cont) { cont.style.height = "auto"; cont.style.overflow = "visible"; }
       }
     }
     // Guidance: stack slider articles vertically
@@ -236,8 +246,9 @@
     }
     // Text fit: no paragraph wider than the screen
     document.querySelectorAll("p").forEach(function (p) {
-      p.style.width = "auto";
+      p.style.width = "100%";
       p.style.maxWidth = "100%";
+      p.style.whiteSpace = "normal";
       var n = p.parentElement, depth = 0;
       while (n && depth < 6) {
         if (n.offsetWidth > window.innerWidth) {
