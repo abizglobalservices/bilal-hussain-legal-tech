@@ -177,6 +177,80 @@
     });
   });
 
+  /* Mobile restructure: stacked process steps, stacked guidance cards, text fit */
+  safe(function () {
+    if (window.innerWidth > 809) return;
+    // Process: rebuild absolute-positioned steps as stacked blocks
+    var bb = document.querySelector('[data-framer-name="Process Bottom Block"]');
+    if (bb) {
+      var track = bb.querySelector(".framer-1atygnk-container > div > div > div");
+      if (track && track.children.length >= 20) {
+        var kids = Array.prototype.slice.call(track.children);
+        track.style.height = "auto";
+        track.style.display = "flex";
+        track.style.flexDirection = "column";
+        track.style.alignItems = "center";
+        track.style.gap = "44px";
+        track.style.padding = "24px 16px";
+        for (var s = 0; s < 4; s++) {
+          var wrap = document.createElement("div");
+          wrap.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:340px;text-align:center";
+          kids.slice(s * 5, s * 5 + 5).forEach(function (k) {
+            k.style.position = "static";
+            k.style.transform = "none";
+            k.style.left = "auto";
+            k.style.top = "auto";
+            k.style.width = "auto";
+            k.style.maxWidth = "320px";
+            k.style.margin = "0 auto";
+            k.style.opacity = "1";
+            wrap.appendChild(k);
+          });
+          track.appendChild(wrap);
+        }
+        var holder = track.parentElement;
+        if (holder) { holder.style.height = "auto"; holder.style.overflow = "visible"; }
+      }
+    }
+    // Guidance: stack slider articles vertically
+    var slider = document.querySelector('[data-framer-name="Responsive Review Slider Section"]');
+    if (slider) {
+      var arts = Array.prototype.slice.call(slider.querySelectorAll("article"));
+      var host = slider.querySelector(".framer-1yt63n9-container") || slider;
+      arts.forEach(function (a) {
+        a.style.cssText += ";position:static !important;transform:none !important;opacity:1 !important;visibility:visible !important;display:block !important;width:100% !important;max-width:100% !important;margin:0 0 18px !important";
+        host.appendChild(a);
+      });
+      host.style.cssText += ";height:auto !important;overflow:visible !important;display:block !important";
+    }
+    // Why Choose Us: remove spacer media, collapse gaps
+    var why = document.querySelector('[data-framer-name="Why Choose Us Section"]');
+    if (why) {
+      why.querySelectorAll('[data-framer-name="Center"],[data-framer-name="Image Bg"],[data-framer-name="Image"]').forEach(function (el) { el.style.display = "none"; });
+      why.querySelectorAll('[data-framer-name="Line"]').forEach(function (el) { el.style.height = "1px"; el.style.margin = "6px 0"; });
+      var part = why.querySelector('[data-framer-name="Why Choose Us Part"]');
+      if (part) { part.style.gap = "0"; part.style.rowGap = "0"; }
+      why.querySelectorAll("*").forEach(function (el) {
+        if (el.style && el.style.minHeight && parseInt(el.style.minHeight, 10) > 120) el.style.minHeight = "0";
+      });
+    }
+    // Text fit: no paragraph wider than the screen
+    document.querySelectorAll("p").forEach(function (p) {
+      p.style.width = "auto";
+      p.style.maxWidth = "100%";
+      var n = p.parentElement, depth = 0;
+      while (n && depth < 6) {
+        if (n.offsetWidth > window.innerWidth) {
+          n.style.width = "auto";
+          n.style.maxWidth = "100%";
+          n.style.overflow = "visible";
+        }
+        n = n.parentElement;
+        depth++;
+      }
+    });
+  });
+
   /* Mobile menu: own panel, works on every page */
   safe(function () {
     var links = [
