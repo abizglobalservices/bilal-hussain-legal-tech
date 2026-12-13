@@ -23,6 +23,18 @@
 [data-framer-name="Why Choose Us Section"] [data-framer-name="Phone"]{min-height:0 !important;height:auto !important;padding-top:10px !important;padding-bottom:10px !important}
 [data-framer-name="Why Choose Us Section"]{padding-top:44px !important;padding-bottom:44px !important}
 [data-framer-name="No Win No Fee Section"]{padding-top:44px !important;padding-bottom:44px !important}
+p,h1,h2,h3{overflow-wrap:break-word !important;max-width:100% !important}
+[data-framer-name="Our Attorneys Section"] .framer-12y4fl1{display:flex !important;flex-direction:column !important;gap:20px !important;width:100% !important}
+[data-framer-name="Our Attorneys Section"] .framer-12y4fl1>*{width:100% !important;max-width:100% !important;flex:none !important}
+[data-framer-name="Responsive Review Slider Section"] .framer-1yt63n9-container{overflow:visible !important;height:auto !important}
+[data-framer-name="Responsive Review Slider Section"] article{position:relative !important;transform:none !important;opacity:1 !important;width:100% !important;max-width:100% !important;margin-bottom:18px !important}
+[data-framer-name="Responsive Review Slider Section"] .framer-1yt63n9-container>div{display:flex !important;flex-direction:column !important;transform:none !important;height:auto !important}
+[data-framer-name="Responsive Review Slider Section"] div{transform:none !important}
+[data-framer-name="Responsive Review Slider Section"] .framer-1yt63n9-container div{height:auto !important;overflow:visible !important}
+[data-framer-name="Blog Section"] .framer-1hydkfk{display:flex !important;flex-direction:column !important;gap:20px !important}
+[data-framer-name="Blog Section"] .framer-1hydkfk>*{width:100% !important;max-width:100% !important}
+.bh-footer-biglogo-img{height:140px;width:140px;min-width:140px}
+.bh-footer-biglogo{padding:36px 16px 20px}
 }
 [id^="practice-area-item-"] a{transition:background-color .35s ease}
 [id^="practice-area-item-"] a:hover{background-color:rgba(219,141,20,.08) !important}
