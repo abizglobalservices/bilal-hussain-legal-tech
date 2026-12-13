@@ -229,12 +229,17 @@
           for (var i = 0; i < 4 && c.children.length === 1; i++) { c = c.children[0]; c.style.height = ""; c.style.minHeight = ""; }
         });
         var max = 0;
-        units.forEach(function (u) { max = Math.max(max, u.offsetHeight); });
-        if (max > 0) units.forEach(function (u) {
-          u.style.height = max + "px";
-          var c = u;
-          for (var i = 0; i < 4 && c.children.length === 1; i++) { c = c.children[0]; c.style.height = "100%"; }
-        });
+        units.forEach(function (u) { max = Math.max(max, u.offsetHeight, u.scrollHeight); });
+        if (max > 0) {
+          units.forEach(function (u) {
+            u.style.height = max + "px";
+            var c = u;
+            for (var i = 0; i < 4 && c.children.length === 1; i++) { c = c.children[0]; c.style.height = "100%"; }
+          });
+          var max2 = max;
+          units.forEach(function (u) { max2 = Math.max(max2, u.scrollHeight); });
+          if (max2 > max) units.forEach(function (u) { u.style.height = max2 + "px"; });
+        }
       });
       // practice items (text rows with hover images)
       var rows = {};
