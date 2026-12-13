@@ -47,8 +47,17 @@
     function show(item) {
       if (item.done) return;
       item.done = true;
-      if (item.spans) item.spans.forEach(function (sp, i) { reveal(sp, i * 45); });
-      else reveal(item.el, 0);
+      if (item.spans) {
+        item.spans.forEach(function (sp, i) { reveal(sp, i * 45); });
+        // after the stagger animation, return word spans to normal inline flow
+        // so paragraph lines align cleanly (inline-block spans leave ragged gaps)
+        setTimeout(function () {
+          item.spans.forEach(function (sp) {
+            sp.style.display = "inline";
+            sp.style.transform = "none";
+          });
+        }, item.spans.length * 45 + 1000);
+      } else reveal(item.el, 0);
     }
     function rectOf(item) {
       var r = item.el.getBoundingClientRect();
@@ -159,14 +168,42 @@
     });
   });
 
-  /* Mobile menu */
+  /* Mobile menu: own panel, works on every page */
   safe(function () {
-    var btn = document.querySelector('[data-framer-name="Humberger Block"]');
-    var menu = document.querySelector('[data-framer-name="Header Menu Block"]');
-    if (btn && menu) {
-      btn.style.cursor = "pointer";
-      btn.addEventListener("click", function () { menu.classList.toggle("bh-menu-open"); });
+    var links = [
+      ["Home", "index.html"], ["About", "about.html"], ["Practice Areas", "practice-areas.html"],
+      ["Amnesty & Immigration", "amnesty.html"], ["Your Advocate", "about.html"],
+      ["Legal Guides", "index.html#guides"], ["Contact", "contact.html"]
+    ];
+    var panel = document.createElement("nav");
+    panel.className = "bh-mobile-menu";
+    panel.setAttribute("aria-label", "Mobile menu");
+    links.forEach(function (l) {
+      var a = document.createElement("a");
+      a.href = l[1];
+      a.textContent = l[0];
+      panel.appendChild(a);
+    });
+    document.body.appendChild(panel);
+    function toggle(open) {
+      panel.classList.toggle("bh-mobile-menu-open", open);
     }
+    document.querySelectorAll('[data-framer-name="Humberger Block"]').forEach(function (btn) {
+      btn.style.cursor = "pointer";
+      btn.setAttribute("role", "button");
+      btn.setAttribute("aria-label", "Open menu");
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle(!panel.classList.contains("bh-mobile-menu-open"));
+      });
+    });
+    panel.addEventListener("click", function (e) {
+      if (e.target.closest("a")) toggle(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (panel.classList.contains("bh-mobile-menu-open") && !panel.contains(e.target)) toggle(false);
+    });
   });
 
   /* Navbar: fixed glass-blur bar over the page, no white strip */
@@ -472,9 +509,10 @@
         if (units.indexOf(u) === -1) units.push(u);
       }
     });
-    units = units.slice(0, 4);
+    units = units.slice(0, 8);
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var desktop = window.innerWidth >= 810;
+    if (desktop) units = units.filter(function (u) { return u.offsetParent !== null; }).slice(0, 4);
     var wrap = null;
     if (desktop && !reduced) {
       wrap = document.createElement("div");
@@ -506,7 +544,16 @@
         path.style.strokeDasharray = pi + " 1";
       });
       units.forEach(function (u, i) {
-        var pi = clamp01(p * 4 - i);
+        var pi;
+        if (wrap || reduced) {
+          pi = clamp01(p * 4 - i);
+        } else {
+          // mobile: each step animates as it scrolls into view
+          var ur = u.getBoundingClientRect();
+          pi = clamp01((vh * 0.88 - ur.top) / Math.max(1, ur.height * 0.55));
+          var arc = u.querySelector('path[stroke*="220"]');
+          if (arc) arc.style.strokeDasharray = pi + " 1";
+        }
         var fade = easeOut(clamp01(pi * 2.5));
         u.style.opacity = String(fade);
         u.style.transform = "translateY(" + (26 * (1 - fade)) + "px)";
