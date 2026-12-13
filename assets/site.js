@@ -151,6 +151,14 @@
     });
   });
 
+  /* Footer practice items navigate */
+  safe(function () {
+    document.addEventListener("click", function (e) {
+      var li = e.target.closest && e.target.closest("[data-href]");
+      if (li && !e.target.closest("a")) window.location.href = li.getAttribute("data-href");
+    });
+  });
+
   /* Mobile menu */
   safe(function () {
     var btn = document.querySelector('[data-framer-name="Humberger Block"]');
