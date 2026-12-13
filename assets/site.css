@@ -25,6 +25,14 @@
 [data-framer-name$="Section"] p{width:100% !important;max-width:calc(100vw - 44px) !important;overflow-wrap:break-word !important;white-space:normal !important}
 p span{display:inline !important}
 span{white-space:normal !important}
+.framer-hf9jqn{white-space:normal !important}
+[data-framer-name="Read More Block"]{width:100% !important;justify-content:flex-start !important;overflow:visible !important}
+[data-framer-name="Blog Info"]{width:100% !important;box-sizing:border-box !important}
+[data-framer-name="Blog Section"] a{width:100% !important;max-width:100% !important}
+[data-framer-name="Title Block"]{overflow:visible !important}
+[data-framer-name="Title"]{width:100% !important;max-width:100% !important}
+[data-framer-name="Title With Description Block"]{overflow:visible !important;min-width:0 !important}
+[data-framer-name="Title"] p{font-size:19px !important;text-align:left !important}
 [data-framer-name="Process Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name="Blog Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name$="Section"] div{max-width:100% !important}
