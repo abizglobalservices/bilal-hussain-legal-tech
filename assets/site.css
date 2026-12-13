@@ -32,7 +32,10 @@ span{white-space:normal !important}
 [data-framer-name="Title Block"]{overflow:visible !important}
 [data-framer-name="Title"]{width:100% !important;max-width:100% !important}
 [data-framer-name="Title With Description Block"]{overflow:visible !important;min-width:0 !important}
-[data-framer-name="Title"] p{font-size:19px !important;text-align:left !important}
+[data-framer-name="Practice Areas Section"] [data-framer-name="Title"] p,[data-framer-name="Practice Area Section"] [data-framer-name="Title"] p{font-size:19px !important;text-align:left !important}
+[data-framer-name="Why Choose Us Section"] [data-framer-name="Title"] p{text-align:center !important}
+[data-framer-name="Why Choose Us Section"] [data-framer-name="Title Block"]{justify-content:center !important}
+[data-framer-name="Sub Title Block"]{justify-content:center !important;margin-left:auto !important;margin-right:auto !important}
 [data-framer-name="Banner Section"]{padding-top:16px !important}
 [data-framer-name="Banner Ttile Block"]{position:relative !important;top:auto !important;left:auto !important;transform:none !important;margin:0 auto 20px !important;padding:0 16px !important;box-sizing:border-box !important}
 [data-framer-name="Banner Image"]{-webkit-mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important;mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important}
