@@ -228,7 +228,14 @@
             d.style.transform = "none";
             d.style.left = "auto";
             d.style.top = "auto";
-            d.style.width = "auto";
+            if (d.style.borderRadius && d.style.borderRadius.indexOf("50%") >= 0) {
+              d.style.width = "52px";
+              d.style.height = "52px";
+              d.style.flex = "none";
+              d.style.aspectRatio = "1/1";
+            } else {
+              d.style.width = "auto";
+            }
             d.style.maxWidth = "100%";
             d.style.margin = "0 auto";
             d.style.opacity = "1";
