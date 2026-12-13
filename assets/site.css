@@ -26,6 +26,11 @@
 p span{display:inline !important}
 [data-framer-name="Process Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name="Blog Section"] div{max-width:calc(100vw - 32px) !important}
+[data-framer-name$="Section"] div{max-width:100% !important}
+[data-framer-name="Container"]{width:100% !important;max-width:100% !important}
+[data-framer-name$="Content"]{width:100% !important;max-width:100% !important;align-items:stretch !important}
+[data-framer-name$="Top Block"]{align-items:stretch !important;width:100% !important;max-width:100% !important}
+[data-framer-name$="Wrp"],[data-framer-name="Our Attorneys Top Right"],[data-framer-name="Description Block"]{width:100% !important;max-width:100% !important;overflow:visible !important}
 .framer-1iavllp{width:100% !important;max-width:100% !important;overflow:visible !important}
 .framer-78306h{overflow:visible !important}
 [data-framer-name="Responsive Review Slider Section"] article *{max-width:100% !important}
