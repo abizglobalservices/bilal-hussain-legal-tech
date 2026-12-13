@@ -19,6 +19,12 @@
 .bh-mobile-menu a:active,.bh-mobile-menu a:hover{background:rgba(219,141,20,.12)}
 @media (max-width:809px){
 [data-framer-name="Why Choose Us Block"]{gap:6px !important}
+[data-framer-name="Why Choose Us Section"] [data-framer-name="Center"],[data-framer-name="Why Choose Us Section"] [data-framer-name="Image Bg"]{display:none !important}
+[data-framer-name="Why Choose Us Part"]{gap:0 !important}
+[data-framer-name="Process Section"] *{opacity:1 !important;transform:none !important}
+[data-framer-name$="Section"] p{width:auto !important;max-width:100% !important;overflow-wrap:break-word !important}
+[data-framer-name="Responsive Review Slider Section"] div{display:block !important;width:100% !important;max-width:100% !important;height:auto !important;overflow:visible !important;transform:none !important;position:static !important}
+[data-framer-name="Responsive Review Slider Section"] article{display:block !important;visibility:visible !important;opacity:1 !important;position:static !important;transform:none !important;width:100% !important;max-width:100% !important;margin-bottom:18px !important}
 [data-framer-name="Why Choose Us Section"] [data-framer-name="Line"]{height:1px !important;margin:2px 0 !important}
 [data-framer-name="Why Choose Us Section"] [data-framer-name="Phone"]{min-height:0 !important;height:auto !important;padding-top:10px !important;padding-bottom:10px !important}
 [data-framer-name="Why Choose Us Section"]{padding-top:44px !important;padding-bottom:44px !important}

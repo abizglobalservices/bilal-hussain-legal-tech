@@ -88,6 +88,15 @@
     window.addEventListener("resize", check);
     setTimeout(check, 250);
     setInterval(check, 500);
+    // Word-span safety: never leave visible words invisible
+    setInterval(function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      wordSpans.forEach(function (sp) {
+        if (sp.dataset.bhShown) return;
+        var r = sp.getBoundingClientRect();
+        if ((r.height || r.width) && r.bottom > 0 && r.top < vh) reveal(sp, 0);
+      });
+    }, 2000);
     // Final safety: reveal only what is on screen right now, never below-fold content
     setTimeout(function () {
       var vh = window.innerHeight || document.documentElement.clientHeight;
