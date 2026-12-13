@@ -46,6 +46,11 @@ span{white-space:normal !important}
 [data-framer-name="Number Block"]{width:auto !important;flex:none !important}
 [data-framer-name="Responsive Review Slider Section"] div{height:auto !important;min-height:0 !important}
 [data-framer-name="Responsive Review Slider Section"] article{justify-content:flex-start !important;min-height:0 !important}
+[data-framer-name="Trust Bottom Block"] > *{height:auto !important}
+[data-framer-name="Trust Section"]{overflow:visible !important;padding-bottom:64px !important}
+[data-framer-name="Title With Description Block"]{flex:1 1 auto !important;min-width:0 !important;width:auto !important}
+[data-framer-name="Number Block"] *{opacity:1 !important;filter:none !important;transform:none !important}
+[data-framer-name="Banner Image"]{opacity:1 !important;filter:none !important;transform:none !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}

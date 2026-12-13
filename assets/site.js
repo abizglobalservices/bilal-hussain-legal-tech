@@ -9,7 +9,15 @@
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn(e); } }
 
   function reveal(el, delay) {
-    var dur = window.innerWidth <= 809 ? ".5s" : ".9s";
+    var mobile = window.innerWidth <= 809;
+    if (mobile) {
+      el.style.filter = "none";
+      el.style.transition = "opacity .4s " + EASE + " " + (delay || 0) + "ms, transform .4s " + EASE + " " + (delay || 0) + "ms";
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      return;
+    }
+    var dur = ".9s";
     el.style.transition = "opacity " + dur + " " + EASE + " " + (delay || 0) + "ms, transform " + dur + " " + EASE + " " + (delay || 0) + "ms, filter " + dur + " " + EASE + " " + (delay || 0) + "ms";
     el.style.opacity = "1";
     el.style.transform = "none";
