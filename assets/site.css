@@ -13,8 +13,16 @@
 .bh-chip-active{background:var(--bh-navy) !important;color:#fff !important}
 .bh-card-hidden{display:none !important}
 /* footer links must wrap, never clip under the next column */
-[data-framer-name="Footer Menu Link Block"] a,[data-framer-name="Footer Menu Block"] a{white-space:normal !important;overflow-wrap:break-word}
-[data-framer-name="Footer Menu Link Block"] p{white-space:normal !important}
+[data-framer-name*="Footer"] p,[data-framer-name*="Footer"] a{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:break-word}
+[data-framer-name*="Footer"] div{min-width:0 !important}
+/* home header: keep nav visible on desktop (Framer scroll-state variant needs its runtime) */
+@media (min-width:810px){
+[data-framer-name="Header Menu Block"]{display:flex !important;opacity:1 !important;visibility:visible !important}
+[data-framer-name="Header Menu With Button"]{background:rgba(248,250,253,.96) !important}
+}
+/* advocate card text wraps inside the card */
+[data-framer-name*="Attorney"] p,[data-framer-name*="attorney"] p{white-space:normal !important}
+.bh-field{display:block;width:100%}
 /* star rating graphics are template decoration, guidance cards carry no ratings */
 [aria-label*="star" i],[aria-label*="Star" i]{display:none !important}
 @media (max-width:809px){.bh-logo{height:48px;width:48px}.bh-logo-header{height:42px;width:42px}.bh-wa span{display:none}.bh-wa{padding:14px}}

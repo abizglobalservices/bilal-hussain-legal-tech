@@ -151,13 +151,23 @@
         if (i.type === "tel" || i.name === "Phone Number") phoneI = i;
         if (i.type === "email") emailI = i;
       });
-      if (!existingSelect && matter && matter.parentNode) matter.parentNode.insertBefore(select, matter);
+      if (!existingSelect && matter && matter.parentNode) {
+        var wrapS = document.createElement("div"); wrapS.className = "bh-field";
+        matter.parentNode.insertBefore(wrapS, matter); wrapS.appendChild(select);
+      }
       if (!emailI && matter && matter.parentNode) {
         emailI = document.createElement("input");
         emailI.type = "email"; emailI.name = "Email"; emailI.placeholder = "Email (optional)";
         emailI.className = matter.className || "framer-form-input";
-        matter.parentNode.insertBefore(emailI, matter.nextSibling);
+        var wrapE = document.createElement("div"); wrapE.className = "bh-field";
+        matter.parentNode.insertBefore(wrapE, matter.nextSibling); wrapE.appendChild(emailI);
       }
+      // fields must never stay hidden behind appear states
+      form.querySelectorAll("input,select,textarea,button").forEach(function (el) {
+        el.style.opacity = "1"; el.style.visibility = "visible"; el.style.display = el.tagName === "INPUT" && el.type === "hidden" ? "none" : "";
+        var p = el.parentElement;
+        for (var i = 0; i < 4 && p; i++) { p.style.opacity = "1"; p.style.transform = "none"; p.style.filter = "none"; p = p.parentElement; }
+      });
       var note = document.createElement("div");
       note.className = "bh-form-note";
       note.textContent = "Submitting opens WhatsApp with your enquiry ready to send.";
@@ -179,17 +189,45 @@
     });
   });
 
-  /* Amnesty filters */
+  /* Amnesty filters: matched by visible text, no build-time tags needed */
   safe(function () {
-    var chips = document.querySelectorAll(".bh-filter-chip");
+    var LABELS = { "all": "all", "amnesty steps": "steps", "fia matters": "fia", "overseas": "overseas", "documents": "documents" };
+    var chips = [];
+    document.querySelectorAll("p,span,div,a").forEach(function (el) {
+      var t = (el.textContent || "").trim().toLowerCase();
+      if (LABELS.hasOwnProperty(t) && el.children.length === 0) chips.push(el);
+    });
+    if (!chips.length) return;
+    function cardOf(el) {
+      var n = el;
+      for (var i = 0; i < 8 && n; i++) {
+        n = n.parentElement;
+        if (n && Array.prototype.some.call(n.classList || [], function (c) { return c.slice(-10) === "-container"; })) return n;
+      }
+      return null;
+    }
+    var cards = [];
+    document.querySelectorAll("p,span,div").forEach(function (el) {
+      var t = (el.textContent || "").trim();
+      var cat = null;
+      if (/^Step [12]$/.test(t)) cat = "steps";
+      else if (/^Step [34]$/.test(t)) cat = "documents";
+      else if (t === "ECL") cat = "fia";
+      else if (t === "Visa") cat = "overseas";
+      if (cat && el.children.length === 0) {
+        var c = cardOf(el);
+        if (c && !cards.some(function (x) { return x.el === c; })) cards.push({ el: c, cat: cat });
+      }
+    });
     chips.forEach(function (chip) {
       chip.style.cursor = "pointer";
       chip.addEventListener("click", function () {
+        var f = LABELS[(chip.textContent || "").trim().toLowerCase()];
         chips.forEach(function (c) { c.classList.remove("bh-chip-active"); });
         chip.classList.add("bh-chip-active");
-        var f = chip.getAttribute("data-filter");
-        document.querySelectorAll("[data-cat]").forEach(function (card) {
-          card.classList.toggle("bh-card-hidden", f !== "all" && card.getAttribute("data-cat") !== f);
+        cards.forEach(function (card) {
+          var show = f === "all" || card.cat === f || (f === "steps" && card.cat === "documents");
+          card.el.classList.toggle("bh-card-hidden", !show);
         });
       });
     });
