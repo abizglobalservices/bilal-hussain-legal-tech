@@ -10,7 +10,7 @@
 .bh-menu-open{display:flex !important;flex-direction:column !important;position:absolute !important;top:72px;left:12px;right:12px;background:#fff;border:1px solid rgba(0,45,92,.12);border-radius:16px;padding:16px;gap:10px;box-shadow:0 18px 40px rgba(0,45,92,.18);z-index:9998;height:auto !important}
 [id^="practice-area-item-"] a{transition:background-color .35s ease}
 [id^="practice-area-item-"] a:hover{background-color:rgba(219,141,20,.08) !important}
-.bh-chip-active{background:var(--bh-navy) !important;color:#fff !important}
+.bh-chip-active{background:rgb(219,141,20) !important;color:#fff !important}
 .bh-card-hidden{display:none !important}
 /* footer links must wrap, never clip under the next column */
 [data-framer-name*="Footer"] p,[data-framer-name*="Footer"] a{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:break-word}
