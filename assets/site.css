@@ -54,6 +54,12 @@ form button p,form a p{white-space:nowrap;padding-left:2px}
 p.framer-text{overflow:visible !important}
 /* open FAQ items grow to fit their answers */
 [data-bh-open="1"]{height:auto !important;overflow:visible !important}
+/* big footer logo block */
+.bh-footer-biglogo{display:flex;flex-direction:column;align-items:center;gap:14px;padding:56px 20px 28px;width:100%}
+.bh-footer-biglogo-img{height:200px;width:200px;border-radius:50%;object-fit:cover;display:block}
+.bh-footer-biglogo-name{font-family:"Instrument Serif",serif;font-size:clamp(28px,4.5vw,54px);letter-spacing:2px;color:rgb(0,45,92);text-align:center;line-height:1.1}
+@media (max-width:809px){.bh-footer-biglogo-img{height:140px;width:140px}}
+
 /* process section: pinned scroll-driven arc animation */
 .bh-pin-wrap{position:relative;width:100%}
 .bh-pinned{position:sticky !important;top:24px;min-height:0;width:100%;display:flex !important;flex-direction:column;justify-content:center}
