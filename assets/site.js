@@ -161,6 +161,21 @@
     }
   });
 
+  /* Navbar: fixed glass-blur bar over the page, no white strip */
+  safe(function () {
+    document.querySelectorAll('[data-framer-name="Header Block"]').forEach(function (hb) {
+      var n = hb;
+      for (var i = 0; i < 6 && n; i++) {
+        n = n.parentElement;
+        if (!n) break;
+        if (Array.prototype.some.call(n.classList || [], function (c) { return c.slice(-10) === "-container"; })) {
+          n.classList.add("bh-header-fixed");
+          break;
+        }
+      }
+    });
+  });
+
   /* Enquiry forms -> WhatsApp (capture phase, before any other handler) */
   safe(function () {
     var AREAS = ["FIA Matters", "NCCIA (Cyber Crime) Matters", "Overseas Legal Issues", "Family Matters", "Criminal Matters", "Civil Matters", "Service Matters", "Revenue Matters", "Banking Matters", "Taxation Matters", "Amnesty & Immigration", "Other"];
