@@ -36,13 +36,13 @@
     // Group word spans by heading/paragraph parent for stagger
     var groups = new Map();
     wordSpans.forEach(function (sp) {
-      var p = sp.closest("h1,h2,h3,p,div") || sp.parentNode;
+      var p = sp.closest("h1,h2,h3,h4,p") || sp.parentNode;
       if (!groups.has(p)) groups.set(p, []);
       groups.get(p).push(sp);
     });
     var pending = [];
-    groups.forEach(function (spans, parent) { pending.push({ el: parent, spans: spans, card: false }); });
-    containers.forEach(function (el) { pending.push({ el: el, spans: null, card: isCard(el) }); });
+    groups.forEach(function (spans, parent) { pending.push({ el: parent, spans: spans, card: false, seenAt: 0 }); });
+    containers.forEach(function (el) { pending.push({ el: el, spans: null, card: isCard(el), seenAt: 0 }); });
 
     function show(item) {
       if (item.done) return;
@@ -52,14 +52,18 @@
     }
     function check() {
       var vh = window.innerHeight || document.documentElement.clientHeight;
+      var now = Date.now();
       pending.forEach(function (item) {
         if (item.done) return;
         var r = item.el.getBoundingClientRect();
         if (r.height === 0 && r.width === 0) return; // hidden variant
         var inView = r.bottom > 0 && r.top < vh;
         if (!inView) return;
-        if (item.card) { if (fullyInView(item.el)) show(item); }
-        else show(item);
+        if (!item.seenAt) item.seenAt = now;
+        if (item.card) {
+          if (fullyInView(item.el)) show(item);
+          else if (now - item.seenAt > 2500) show(item); // seen long enough, never leave blank
+        } else if (r.top < vh * 0.92) show(item);
       });
     }
     if ("IntersectionObserver" in window) {
@@ -68,10 +72,17 @@
     }
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
-    setTimeout(check, 150);
-    setTimeout(check, 700);
-    // Safety: never leave content blank
-    setTimeout(function () { pending.forEach(function (item) { var r = item.el.getBoundingClientRect(); if (r.height || r.width) show(item); }); }, 5000);
+    setTimeout(check, 250);
+    setInterval(check, 500);
+    // Final safety: reveal only what is on screen right now, never below-fold content
+    setTimeout(function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      pending.forEach(function (item) {
+        if (item.done) return;
+        var r = item.el.getBoundingClientRect();
+        if ((r.height || r.width) && r.bottom > 0 && r.top < vh) show(item);
+      });
+    }, 15000);
   });
 
   /* Counters */
@@ -98,7 +109,7 @@
     }
     window.addEventListener("scroll", checkC, { passive: true });
     setTimeout(checkC, 500);
-    setTimeout(function () { counters.forEach(function (el) { if (!el.dataset.done) { el.dataset.done = "1"; animate(el); } }); }, 4000);
+    setInterval(checkC, 600);
   });
 
   /* FAQ accordion */
@@ -110,13 +121,24 @@
       title.style.cursor = "pointer";
       content.style.transition = "opacity .4s ease";
       function setOpen(open) {
-        content.style.display = open ? "block" : "none";
+        var n = content;
+        while (n && n !== item) {
+          n.style.display = open ? "block" : (n === content ? "none" : n.style.display);
+          n.style.height = open ? "auto" : n.style.height;
+          n.style.maxHeight = open ? "none" : n.style.maxHeight;
+          n.style.overflow = open ? "visible" : n.style.overflow;
+          n.style.opacity = "1";
+          n.style.transform = "none";
+          n.style.filter = "none";
+          if (open) n.style.position = "static";
+          n = n.parentElement;
+        }
         content.style.height = open ? "auto" : "0";
         content.style.maxHeight = open ? "none" : "0";
         content.style.overflow = open ? "visible" : "hidden";
         content.style.opacity = open ? "1" : "0";
-        content.style.transform = "none";
-        content.style.filter = "none";
+        item.style.height = "auto";
+        item.style.overflow = "visible";
         item.dataset.bhOpen = open ? "1" : "";
       }
       setOpen(i === 0);
@@ -245,15 +267,38 @@
       var c = cardOf(el);
       if (c && !cards.some(function (x) { return x.el === c; })) cards.push({ el: c, cat: (c.getAttribute && c.getAttribute("data-cat")) || CARDS[normT(el.textContent)] });
     });
+    function pillOf(chip) {
+      var n = chip;
+      for (var i = 0; i < 5 && n; i++) {
+        n = n.parentElement;
+        if (!n) break;
+        if (Array.prototype.some.call(n.classList || [], function (c) { return c.slice(-10) === "-container"; })) return n;
+      }
+      return chip.parentElement || chip;
+    }
     chips.forEach(function (chip) {
       chip.style.cursor = "pointer";
       chip.addEventListener("click", function () {
         var f = LABELS[normT(chip.textContent)];
-        chips.forEach(function (c) { c.classList.remove("bh-chip-active"); });
+        chips.forEach(function (c) { c.classList.remove("bh-chip-active"); pillOf(c).classList.remove("bh-chip-active"); });
         chip.classList.add("bh-chip-active");
+        pillOf(chip).classList.add("bh-chip-active");
+        var shown = 0;
         cards.forEach(function (card) {
           var show = f === "all" || card.cat === f || (f === "steps" && card.cat === "documents");
           card.el.classList.toggle("bh-card-hidden", !show);
+          if (show) shown++;
+        });
+        document.querySelectorAll("p,span,div").forEach(function (el) {
+          if ((el.textContent || "").trim() === "Showing") {
+            var box = el;
+            for (var i = 0; i < 3 && box.parentElement; i++) box = box.parentElement;
+            var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+            var node;
+            while ((node = walker.nextNode())) {
+              if (/^\d+$/.test(node.textContent.trim())) { node.textContent = String(shown); break; }
+            }
+          }
         });
       });
     });
