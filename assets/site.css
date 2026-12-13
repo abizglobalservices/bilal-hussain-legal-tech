@@ -42,6 +42,8 @@
 /* buttons sized to their text so labels never clip */
 .framer-XaASo,.framer-f0Z5q{width:auto !important;min-width:max-content !important;padding-left:22px !important;padding-right:22px !important}
 .framer-XaASo p,.framer-f0Z5q p{white-space:nowrap !important}
+form button,form a{width:auto !important;min-width:max-content !important}
+form button p,form a p{white-space:nowrap;padding-left:2px}
 /* Framer text masks must not clip revealed text */
 [data-framer-component-type="RichTextContainer"]{overflow:visible !important}
 p.framer-text{overflow:visible !important}

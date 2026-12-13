@@ -278,7 +278,8 @@
         n = n.parentElement;
         if (!n) break;
         var nm = n.getAttribute && n.getAttribute("data-framer-name");
-        if (nm === "Active" || nm === "Inactive") return n;
+        if (nm === "Active" || nm === "Inactive" || nm === "Default") return n;
+        if (n.classList && n.classList.contains("framer-tl695")) return n;
       }
       n = chip;
       for (var j = 0; j < 5 && n; j++) {
@@ -298,7 +299,9 @@
           p0.classList.remove("bh-chip-active");
           p0.style.background = "#fff";
           p0.style.color = "rgb(0,45,92)";
-          c.style.color = "";
+          c.style.color = "rgb(0,45,92)";
+          c.style.setProperty("--extracted-r6o4lv", "rgb(0,45,92)");
+          c.querySelectorAll("p,span").forEach(function (t) { t.style.color = "rgb(0,45,92)"; });
         });
         chip.classList.add("bh-chip-active");
         var pill = pillOf(chip);
@@ -306,6 +309,8 @@
         pill.style.background = "rgb(219,141,20)";
         pill.style.color = "#fff";
         chip.style.color = "#fff";
+        chip.style.setProperty("--extracted-r6o4lv", "rgb(255,255,255)");
+        chip.querySelectorAll("p,span").forEach(function (t) { t.style.color = "#fff"; });
         var shown = 0;
         cards.forEach(function (card) {
           var show = f === "all" || card.cat === f || (f === "steps" && card.cat === "documents");
