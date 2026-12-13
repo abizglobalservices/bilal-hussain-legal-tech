@@ -176,6 +176,14 @@
         select.innerHTML = "<option value=''>Select practice area</option>" + AREAS.map(function (o) { return "<option>" + o + "</option>"; }).join("");
       }
       var matter = null, nameI = null, phoneI = null, emailI = null;
+      // preselect practice area when arriving from a practice-area click (?service=...)
+      try {
+        var svc = new URLSearchParams(window.location.search).get("service");
+        if (svc && AREAS.indexOf(svc) > -1) {
+          select.value = svc;
+          setTimeout(function () { form.scrollIntoView({ behavior: "smooth", block: "center" }); }, 400);
+        }
+      } catch (e) {}
       form.querySelectorAll("input,textarea").forEach(function (i) {
         var ph = (i.getAttribute("placeholder") || "").toLowerCase();
         if (ph.indexOf("describe your matter") > -1 || i.name === "Text" || ph.indexOf("case details") > -1 || ph.indexOf("what happened") > -1) matter = i;
@@ -297,19 +305,23 @@
           c.classList.remove("bh-chip-active");
           var p0 = pillOf(c);
           p0.classList.remove("bh-chip-active");
-          p0.style.background = "#fff";
+          p0.style.setProperty("background-color", "#fff", "important");
+          p0.style.setProperty("background-image", "none", "important");
           p0.style.color = "rgb(0,45,92)";
           c.style.color = "rgb(0,45,92)";
           c.style.setProperty("--extracted-r6o4lv", "rgb(0,45,92)");
+          if (c.parentElement) c.parentElement.style.setProperty("--extracted-r6o4lv", "rgb(0,45,92)");
           c.querySelectorAll("p,span").forEach(function (t) { t.style.color = "rgb(0,45,92)"; });
         });
         chip.classList.add("bh-chip-active");
         var pill = pillOf(chip);
         pill.classList.add("bh-chip-active");
-        pill.style.background = "rgb(219,141,20)";
+        pill.style.setProperty("background-color", "rgb(219,141,20)", "important");
+        pill.style.setProperty("background-image", "none", "important");
         pill.style.color = "#fff";
         chip.style.color = "#fff";
         chip.style.setProperty("--extracted-r6o4lv", "rgb(255,255,255)");
+        if (chip.parentElement) chip.parentElement.style.setProperty("--extracted-r6o4lv", "rgb(255,255,255)");
         chip.querySelectorAll("p,span").forEach(function (t) { t.style.color = "#fff"; });
         var shown = 0;
         cards.forEach(function (card) {
