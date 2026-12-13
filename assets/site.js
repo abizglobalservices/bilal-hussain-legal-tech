@@ -274,7 +274,14 @@
     });
     function pillOf(chip) {
       var n = chip;
-      for (var i = 0; i < 5 && n; i++) {
+      for (var i = 0; i < 6 && n; i++) {
+        n = n.parentElement;
+        if (!n) break;
+        var nm = n.getAttribute && n.getAttribute("data-framer-name");
+        if (nm === "Active" || nm === "Inactive") return n;
+      }
+      n = chip;
+      for (var j = 0; j < 5 && n; j++) {
         n = n.parentElement;
         if (!n) break;
         if (Array.prototype.some.call(n.classList || [], function (c) { return c.slice(-10) === "-container"; })) return n;
@@ -289,8 +296,8 @@
           c.classList.remove("bh-chip-active");
           var p0 = pillOf(c);
           p0.classList.remove("bh-chip-active");
-          p0.style.background = "";
-          p0.style.color = "";
+          p0.style.background = "#fff";
+          p0.style.color = "rgb(0,45,92)";
           c.style.color = "";
         });
         chip.classList.add("bh-chip-active");
@@ -351,9 +358,11 @@
       wrap = document.createElement("div");
       wrap.className = "bh-pin-wrap";
       wrap.style.height = "190vh";
+      wrap.style.width = "100%";
       section.parentNode.insertBefore(wrap, section);
       wrap.appendChild(section);
       section.classList.add("bh-pinned");
+      section.style.width = "100%";
     }
     units.forEach(function (u) { u.style.opacity = "0"; u.style.transform = "translateY(26px)"; u.style.transition = "none"; });
     function clamp01(x) { return Math.max(0, Math.min(1, x)); }
@@ -399,6 +408,24 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     render();
+    // safety: never leave the process section blank or collapsed
+    setTimeout(function () {
+      var bad = section.getBoundingClientRect().width < 200;
+      if (bad && wrap) {
+        wrap.parentNode.insertBefore(section, wrap);
+        wrap.remove();
+        wrap = null;
+        section.classList.remove("bh-pinned");
+        section.style.width = "";
+      }
+      var r = section.getBoundingClientRect();
+      var vh2 = window.innerHeight || document.documentElement.clientHeight;
+      var anyHidden = units.some(function (u) { return parseFloat(u.style.opacity || "1") < 0.05; });
+      if (anyHidden && r.bottom > 0 && r.top < vh2) {
+        arcs.forEach(function (path) { path.style.strokeDasharray = "1 1"; });
+        units.forEach(function (u) { u.style.opacity = "1"; u.style.transform = "none"; });
+      }
+    }, 6000);
   });
   window.__bhReady = true;
 })();
