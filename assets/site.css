@@ -38,6 +38,11 @@ span{white-space:normal !important}
 [data-framer-name="Banner Image"]{-webkit-mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important;mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important}
 .framer-duikxf{width:min(300px,86vw) !important;height:min(300px,86vw) !important;aspect-ratio:1/1 !important;flex:none !important}
 [data-framer-name="Trust Bottom Block"]{max-width:100% !important;justify-content:center !important}
+[data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
+[data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
+[data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
+[data-framer-name="Responsive Review Slider Section"] article{width:100% !important;max-width:100% !important;height:auto !important;margin:0 0 18px !important;box-sizing:border-box !important}
+[data-framer-name="Responsive Review Slider Section"] article *{max-width:100% !important}
 [data-framer-name="Process Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name="Blog Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name$="Section"] div{max-width:100% !important}

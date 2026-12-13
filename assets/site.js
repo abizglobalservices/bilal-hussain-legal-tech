@@ -47,8 +47,9 @@
     function show(item) {
       if (item.done) return;
       item.done = true;
+      var STAG = window.innerWidth <= 809 ? 16 : 45;
       if (item.spans) {
-        item.spans.forEach(function (sp, i) { reveal(sp, i * 45); });
+        item.spans.forEach(function (sp, i) { reveal(sp, i * STAG); });
         // after the stagger animation, return word spans to normal inline flow
         // so paragraph lines align cleanly (inline-block spans leave ragged gaps)
         setTimeout(function () {
@@ -56,7 +57,7 @@
             sp.style.display = "inline";
             sp.style.transform = "none";
           });
-        }, item.spans.length * 45 + 1000);
+        }, item.spans.length * STAG + 1000);
       } else reveal(item.el, 0);
     }
     function rectOf(item) {
@@ -75,8 +76,10 @@
         if (!inView) return;
         if (!item.seenAt) item.seenAt = now;
         if (item.card) {
-          if (fullyInView(item.el) || fullyInView(item.spans && item.spans[0] ? item.spans[0] : item.el)) show(item);
-          else if (now - item.seenAt > 1500) show(item); // seen long enough, never leave blank
+          var mobile = window.innerWidth <= 809;
+          var ready = mobile ? (r.top < vh * 0.85 && r.bottom > vh * 0.1) : (fullyInView(item.el) || fullyInView(item.spans && item.spans[0] ? item.spans[0] : item.el));
+          if (ready) show(item);
+          else if (now - item.seenAt > (mobile ? 600 : 1500)) show(item); // seen long enough, never leave blank
         } else if (r.top < vh * 0.92) show(item);
       });
     }
@@ -363,6 +366,7 @@
       return null;
     }
     function equalize() {
+      if (window.innerWidth <= 809) return; // stacked mobile cards keep natural height
       var groups = [];
       function groupFor(parent) {
         for (var i = 0; i < groups.length; i++) if (groups[i].parent === parent) return groups[i];
