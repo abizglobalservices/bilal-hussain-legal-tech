@@ -202,28 +202,38 @@
       return null;
     }
     function equalize() {
-      var groups = {};
+      var groups = [];
+      function groupFor(parent) {
+        for (var i = 0; i < groups.length; i++) if (groups[i].parent === parent) return groups[i];
+        var g = { parent: parent, units: [] };
+        groups.push(g);
+        return g;
+      }
       SECTIONS.forEach(function (name) {
         document.querySelectorAll('[data-framer-name="' + name + '"]').forEach(function (section) {
           section.querySelectorAll("img").forEach(function (img) {
             if (img.classList.contains("bh-logo") || img.classList.contains("bh-logo-header")) return;
             var u = cardUnit(img, section);
             if (!u || !u.parentElement || isVariant(u)) return;
-            var key = u.parentElement;
-            if (!groups[key]) groups[key] = { parent: key, units: [] };
-            if (groups[key].units.indexOf(u) === -1) groups[key].units.push(u);
+            var g = groupFor(u.parentElement);
+            if (g.units.indexOf(u) === -1) g.units.push(u);
           });
         });
       });
-      Object.keys(groups).forEach(function (k) {
-        var units = groups[k].units.filter(function (u) { return u.offsetParent !== null && u.offsetHeight > 0; });
+      groups.forEach(function (g) {
+        var units = g.units.filter(function (u) { return u.offsetParent !== null && u.offsetHeight > 0; });
         if (units.length < 2) return;
-        units.forEach(function (u) { u.style.minHeight = ""; u.style.height = ""; });
+        units.forEach(function (u) {
+          u.style.minHeight = ""; u.style.height = "";
+          var c = u;
+          for (var i = 0; i < 4 && c.children.length === 1; i++) { c = c.children[0]; c.style.height = ""; c.style.minHeight = ""; }
+        });
         var max = 0;
         units.forEach(function (u) { max = Math.max(max, u.offsetHeight); });
         if (max > 0) units.forEach(function (u) {
-          u.style.minHeight = max + "px";
-          if (u.children.length === 1) u.children[0].style.minHeight = max + "px";
+          u.style.height = max + "px";
+          var c = u;
+          for (var i = 0; i < 4 && c.children.length === 1; i++) { c = c.children[0]; c.style.height = "100%"; }
         });
       });
       // practice items (text rows with hover images)
@@ -464,7 +474,7 @@
     if (desktop && !reduced) {
       wrap = document.createElement("div");
       wrap.className = "bh-pin-wrap";
-      wrap.style.height = "190vh";
+      wrap.style.height = "150vh";
       wrap.style.width = "100%";
       section.parentNode.insertBefore(wrap, section);
       wrap.appendChild(section);
