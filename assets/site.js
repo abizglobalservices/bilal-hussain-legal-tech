@@ -1,137 +1,187 @@
-/* Bilal Hussain Legal Tech interaction layer.
-   Pinned-scroll rule: a card animates only after it is fully in view.
-   Flicker is fixed by smooth easing, never by disabling animation. */
+/* Bilal Hussain Legal Tech interaction layer v2.
+   Framer appear states: word spans start at opacity .001 + blur + translateY;
+   containers start at opacity 0 + translate/scale. This layer animates them in
+   with the same easing. Cards wait until fully in view (Sardar scroll rule);
+   a safety timer guarantees content is never left blank. */
 (function () {
+  "use strict";
   var EASE = "cubic-bezier(.22,1,.36,1)";
+  function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn(e); } }
 
+  function reveal(el, delay) {
+    el.style.transition = "opacity .9s " + EASE + " " + (delay || 0) + "ms, transform .9s " + EASE + " " + (delay || 0) + "ms, filter .9s " + EASE + " " + (delay || 0) + "ms";
+    el.style.opacity = "1";
+    el.style.transform = "none";
+    el.style.filter = "none";
+    el.dataset.bhShown = "1";
+  }
   function fullyInView(el) {
     var r = el.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
-    return r.top >= -4 && r.bottom <= vh + 4;
+    if (r.height > vh) return r.top < vh * 0.5;
+    return r.top >= -2 && r.bottom <= vh + 2;
   }
-  function partlyInView(el, ratio) {
-    var r = el.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-    return visible > 0 && visible / Math.min(r.height, vh) >= ratio;
-  }
-
-  /* --- Reveal animations (copied initial states: opacity 0 + translate/scale) --- */
-  var revealEls = [];
-  document.querySelectorAll("[style]").forEach(function (el) {
-    var s = el.getAttribute("style") || "";
-    if (/opacity:\s*0(?![\d.])/.test(s) && /transform/.test(s)) revealEls.push(el);
-  });
-  // Practice + process cards wait for full view; everything else at 35% visible.
   function isCard(el) {
-    return (el.id && el.id.indexOf("practice-area-item-") === 0) ||
-      /Step|Card|Item/.test(el.getAttribute("data-framer-name") || "");
+    var n = el.getAttribute("data-framer-name") || "";
+    return (el.id && el.id.indexOf("practice-area-item-") === 0) || /FAQ Item|Step|Card/.test(n);
   }
-  revealEls.forEach(function (el) {
-    el.classList.add("bh-reveal");
-    var delay = (revealEls.indexOf(el) % 4) * 70;
-    el.style.transitionDelay = delay + "ms";
-  });
-  function checkReveals() {
-    revealEls.forEach(function (el) {
-      if (el.classList.contains("bh-in")) return;
-      var ok = isCard(el) ? (fullyInView(el) || partlyInView(el, 0.85)) : partlyInView(el, 0.3);
-      if (ok) el.classList.add("bh-in");
-    });
-  }
-  var ticking = false;
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(function () { checkReveals(); ticking = false; }); }
-  }, { passive: true });
-  window.addEventListener("resize", checkReveals);
-  // Hero elements animate on load in sequence
-  setTimeout(checkReveals, 120);
-  setTimeout(checkReveals, 600);
 
-  /* --- Counters --- */
-  function animateCounter(el) {
-    var target = el.getAttribute("data-target");
-    if (!/^\d+$/.test(target)) { el.textContent = target; return; }
-    var end = parseInt(target, 10), start = null, dur = 1600;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(end * eased).toLocaleString("en-US").replace(/,/g, end >= 10000 ? "," : "");
-      if (end === 2018) el.textContent = Math.round(end * eased);
-      if (p < 1) requestAnimationFrame(step);
+  safe(function () {
+    var wordSpans = [], containers = [];
+    document.querySelectorAll("[style]").forEach(function (el) {
+      var s = el.getAttribute("style") || "";
+      if (/opacity:\s*0\.001/.test(s)) wordSpans.push(el);
+      else if (/opacity:\s*0(?![\d.])/.test(s) || el.hasAttribute("data-framer-appear-id")) containers.push(el);
+    });
+    // Group word spans by heading/paragraph parent for stagger
+    var groups = new Map();
+    wordSpans.forEach(function (sp) {
+      var p = sp.closest("h1,h2,h3,p,div") || sp.parentNode;
+      if (!groups.has(p)) groups.set(p, []);
+      groups.get(p).push(sp);
+    });
+    var pending = [];
+    groups.forEach(function (spans, parent) { pending.push({ el: parent, spans: spans, card: false }); });
+    containers.forEach(function (el) { pending.push({ el: el, spans: null, card: isCard(el) }); });
+
+    function show(item) {
+      if (item.done) return;
+      item.done = true;
+      if (item.spans) item.spans.forEach(function (sp, i) { reveal(sp, i * 45); });
+      else reveal(item.el, 0);
     }
-    requestAnimationFrame(step);
-  }
-  var counters = document.querySelectorAll(".bh-counter");
-  function checkCounters() {
-    counters.forEach(function (el) {
-      if (!el.dataset.done && partlyInView(el, 0.5)) { el.dataset.done = "1"; animateCounter(el); }
-    });
-  }
-  window.addEventListener("scroll", checkCounters, { passive: true });
-  setTimeout(checkCounters, 400);
-
-  /* --- FAQ accordion --- */
-  document.querySelectorAll('[data-framer-name="Open"],[data-framer-name="Closed"]').forEach(function (item, i) {
-    var content = item.querySelector('[data-framer-name="Content"]');
-    var title = item.querySelector('[data-framer-name="Title"]');
-    if (!content || !title) return;
-    content.classList.add("bh-faq-content");
-    title.classList.add("bh-faq-title");
-    if (i > 0) item.classList.add("bh-faq-closed");
-    title.addEventListener("click", function () { item.classList.toggle("bh-faq-closed"); });
-  });
-
-  /* --- Mobile menu --- */
-  var menuBtn = document.querySelector('[data-framer-name*="Hamburger"],[data-framer-name*="Menu Button"],[data-framer-name*="Burger"]');
-  var menuBlock = document.querySelector('[data-framer-name="Header Menu Block"]');
-  if (menuBtn && menuBlock) {
-    menuBtn.style.cursor = "pointer";
-    menuBtn.addEventListener("click", function () { menuBlock.classList.toggle("bh-menu-open"); });
-  }
-
-  /* --- Enquiry form -> WhatsApp --- */
-  document.querySelectorAll("form").forEach(function (form) {
-    // add practice-area select + email if missing
-    var inputs = form.querySelectorAll("input");
-    var matter = null, nameI = null, phoneI = null;
-    inputs.forEach(function (i) {
-      if ((i.getAttribute("placeholder") || "").indexOf("describe your matter") > -1) matter = i;
-      if (i.name === "Name") nameI = i;
-      if (i.name === "Phone Number") phoneI = i;
-    });
-    var select = document.createElement("select");
-    select.className = "bh-select"; select.name = "Practice Area";
-    select.innerHTML = "<option value=''>Select practice area</option>" +
-      ["FIA Matters", "NCCIA (Cyber Crime) Matters", "Overseas Legal Issues", "Family Matters", "Criminal Matters", "Civil Matters", "Service Matters", "Revenue Matters", "Banking Matters", "Taxation Matters", "Amnesty & Immigration", "Other"].map(function (o) { return "<option>" + o + "</option>"; }).join("");
-    var email = document.createElement("input");
-    email.type = "email"; email.name = "Email"; email.placeholder = "Email (optional)";
-    email.className = matter ? matter.className : "framer-form-input";
-    var anchor = matter || inputs[0];
-    if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(select, anchor);
-      anchor.parentNode.insertBefore(email, anchor.nextSibling);
+    function check() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      pending.forEach(function (item) {
+        if (item.done) return;
+        var r = item.el.getBoundingClientRect();
+        if (r.height === 0 && r.width === 0) return; // hidden variant
+        var inView = r.bottom > 0 && r.top < vh;
+        if (!inView) return;
+        if (item.card) { if (fullyInView(item.el)) show(item); }
+        else show(item);
+      });
     }
-    var note = document.createElement("div");
-    note.className = "bh-form-note";
-    note.textContent = "Submitting opens WhatsApp with your enquiry ready to send.";
-    form.appendChild(note);
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var lines = ["Assalamualaikum, I need legal advice.", ""];
-      if (nameI && nameI.value) lines.push("Name: " + nameI.value);
-      if (phoneI && phoneI.value) lines.push("Phone: " + phoneI.value);
-      if (email.value) lines.push("Email: " + email.value);
-      if (select.value) lines.push("Practice area: " + select.value);
-      if (matter && matter.value) lines.push("My matter: " + matter.value);
-      window.open("https://wa.me/923008455549?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function () { check(); }, { threshold: [0, 0.25, 0.6, 0.9, 1] });
+      pending.forEach(function (item) { io.observe(item.el); });
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    setTimeout(check, 150);
+    setTimeout(check, 700);
+    // Safety: never leave content blank
+    setTimeout(function () { pending.forEach(function (item) { var r = item.el.getBoundingClientRect(); if (r.height || r.width) show(item); }); }, 5000);
+  });
+
+  /* Counters */
+  safe(function () {
+    function animate(el) {
+      var target = el.getAttribute("data-target");
+      if (!/^\d+$/.test(target)) { el.textContent = target; return; }
+      var end = parseInt(target, 10), start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1500, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var counters = Array.prototype.slice.call(document.querySelectorAll(".bh-counter"));
+    function checkC() {
+      counters.forEach(function (el) {
+        if (el.dataset.done) return;
+        var r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < (window.innerHeight || 800)) { el.dataset.done = "1"; animate(el); }
+      });
+    }
+    window.addEventListener("scroll", checkC, { passive: true });
+    setTimeout(checkC, 500);
+    setTimeout(function () { counters.forEach(function (el) { if (!el.dataset.done) { el.dataset.done = "1"; animate(el); } }); }, 4000);
+  });
+
+  /* FAQ accordion */
+  safe(function () {
+    document.querySelectorAll('[data-framer-name="FAQ Item"]').forEach(function (item, i) {
+      var content = item.querySelector('[data-framer-name="Content"]');
+      var title = item.querySelector('[data-framer-name="Title"]');
+      if (!content || !title) return;
+      title.style.cursor = "pointer";
+      content.style.transition = "opacity .4s ease";
+      function setOpen(open) {
+        content.style.display = open ? "" : "none";
+        content.style.opacity = open ? "1" : "0";
+        item.dataset.bhOpen = open ? "1" : "";
+      }
+      setOpen(i === 0);
+      title.addEventListener("click", function () { setOpen(!item.dataset.bhOpen); });
     });
   });
 
-  /* --- Amnesty page filters --- */
-  var chips = document.querySelectorAll(".bh-filter-chip");
-  if (chips.length) {
+  /* Mobile menu */
+  safe(function () {
+    var btn = document.querySelector('[data-framer-name="Humberger Block"]');
+    var menu = document.querySelector('[data-framer-name="Header Menu Block"]');
+    if (btn && menu) {
+      btn.style.cursor = "pointer";
+      btn.addEventListener("click", function () { menu.classList.toggle("bh-menu-open"); });
+    }
+  });
+
+  /* Enquiry forms -> WhatsApp (capture phase, before any other handler) */
+  safe(function () {
+    var AREAS = ["FIA Matters", "NCCIA (Cyber Crime) Matters", "Overseas Legal Issues", "Family Matters", "Criminal Matters", "Civil Matters", "Service Matters", "Revenue Matters", "Banking Matters", "Taxation Matters", "Amnesty & Immigration", "Other"];
+    document.querySelectorAll("form").forEach(function (form) {
+      var existingSelect = form.querySelector("select");
+      var select;
+      if (existingSelect) {
+        select = existingSelect;
+        select.innerHTML = "<option value=''>Select practice area</option>" + AREAS.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+      } else {
+        select = document.createElement("select");
+        select.className = "bh-select"; select.name = "Practice Area";
+        select.innerHTML = "<option value=''>Select practice area</option>" + AREAS.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+      }
+      var matter = null, nameI = null, phoneI = null, emailI = null;
+      form.querySelectorAll("input,textarea").forEach(function (i) {
+        var ph = (i.getAttribute("placeholder") || "").toLowerCase();
+        if (ph.indexOf("describe your matter") > -1 || i.name === "Text" || ph.indexOf("case details") > -1 || ph.indexOf("what happened") > -1) matter = i;
+        if (i.name === "Name" || ph.indexOf("your name") > -1) nameI = i;
+        if (i.type === "tel" || i.name === "Phone Number") phoneI = i;
+        if (i.type === "email") emailI = i;
+      });
+      if (!existingSelect && matter && matter.parentNode) matter.parentNode.insertBefore(select, matter);
+      if (!emailI && matter && matter.parentNode) {
+        emailI = document.createElement("input");
+        emailI.type = "email"; emailI.name = "Email"; emailI.placeholder = "Email (optional)";
+        emailI.className = matter.className || "framer-form-input";
+        matter.parentNode.insertBefore(emailI, matter.nextSibling);
+      }
+      var note = document.createElement("div");
+      note.className = "bh-form-note";
+      note.textContent = "Submitting opens WhatsApp with your enquiry ready to send.";
+      form.appendChild(note);
+      function send(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        var lines = ["Assalamualaikum, I need legal advice.", ""];
+        if (nameI && nameI.value) lines.push("Name: " + nameI.value);
+        if (phoneI && phoneI.value) lines.push("Phone: " + phoneI.value);
+        if (emailI && emailI.value) lines.push("Email: " + emailI.value);
+        if (select.value) lines.push("Practice area: " + select.value);
+        if (matter && matter.value) lines.push("My matter: " + matter.value);
+        window.open("https://wa.me/923008455549?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+      }
+      form.addEventListener("submit", send, true);
+      form.querySelectorAll('button[type="submit"],input[type="submit"]').forEach(function (b) {
+        b.addEventListener("click", function (e) { e.preventDefault(); send(e); }, true);
+      });
+    });
+  });
+
+  /* Amnesty filters */
+  safe(function () {
+    var chips = document.querySelectorAll(".bh-filter-chip");
     chips.forEach(function (chip) {
       chip.style.cursor = "pointer";
       chip.addEventListener("click", function () {
@@ -143,5 +193,6 @@
         });
       });
     });
-  }
+  });
+  window.__bhReady = true;
 })();
