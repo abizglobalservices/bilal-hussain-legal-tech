@@ -39,9 +39,13 @@ span{white-space:normal !important}
 [data-framer-name="Sub Title Block"]{justify-content:center !important;margin-left:auto !important;margin-right:auto !important;width:100% !important;display:flex !important;align-self:center !important}
 [data-framer-name="Banner Section"]{padding-top:16px !important}
 [data-framer-name="Banner Ttile Block"]{position:relative !important;top:auto !important;left:auto !important;transform:none !important;margin:0 auto 20px !important;padding:0 16px !important;box-sizing:border-box !important}
-[data-framer-name="Banner Image"]{-webkit-mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important;mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important;height:auto !important;aspect-ratio:1086/1448 !important}
+[data-framer-name="Banner Image"]{-webkit-mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important;mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important;height:auto !important;aspect-ratio:1440/762 !important}
 .framer-duikxf{width:min(300px,86vw) !important;height:min(300px,86vw) !important;aspect-ratio:1/1 !important;flex:none !important}
-[data-framer-name="Trust Bottom Block"]{max-width:100% !important;justify-content:center !important}
+[data-framer-name="Trust Bottom Block"]{max-width:100% !important;justify-content:center !important;flex-direction:column !important;gap:24px !important;align-items:center !important;overflow:visible !important}
+[data-framer-name="Hover Image Source"]{display:none !important}
+[data-framer-name="Number Block"]{width:auto !important;flex:none !important}
+[data-framer-name="Responsive Review Slider Section"] div{height:auto !important;min-height:0 !important}
+[data-framer-name="Responsive Review Slider Section"] article{justify-content:flex-start !important;min-height:0 !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}

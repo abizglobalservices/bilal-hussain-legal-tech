@@ -9,7 +9,8 @@
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn(e); } }
 
   function reveal(el, delay) {
-    el.style.transition = "opacity .9s " + EASE + " " + (delay || 0) + "ms, transform .9s " + EASE + " " + (delay || 0) + "ms, filter .9s " + EASE + " " + (delay || 0) + "ms";
+    var dur = window.innerWidth <= 809 ? ".5s" : ".9s";
+    el.style.transition = "opacity " + dur + " " + EASE + " " + (delay || 0) + "ms, transform " + dur + " " + EASE + " " + (delay || 0) + "ms, filter " + dur + " " + EASE + " " + (delay || 0) + "ms";
     el.style.opacity = "1";
     el.style.transform = "none";
     el.style.filter = "none";
