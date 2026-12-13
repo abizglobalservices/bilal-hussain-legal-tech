@@ -46,6 +46,9 @@
 p.framer-text{overflow:visible !important}
 /* open FAQ items grow to fit their answers */
 [data-bh-open="1"]{height:auto !important;overflow:visible !important}
+/* process section: pinned scroll-driven arc animation */
+.bh-pin-wrap{position:relative}
+.bh-pinned{position:sticky !important;top:0;min-height:100vh;display:flex !important;flex-direction:column;justify-content:center}
 /* form fields always render as usable boxes */
 form label{display:block !important}
 form input,form select,form textarea{min-height:50px !important;width:100% !important}
