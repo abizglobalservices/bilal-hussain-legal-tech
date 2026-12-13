@@ -184,38 +184,34 @@
     var bb = document.querySelector('[data-framer-name="Process Bottom Block"]');
     if (bb) {
       var track = bb.querySelector(".framer-1atygnk-container > div > div > div");
-      if (track && track.children.length >= 20) {
+      if (track && track.children.length >= 4) {
         var kids = Array.prototype.slice.call(track.children);
         track.style.height = "auto";
+        track.style.width = "100%";
+        track.style.maxWidth = "100%";
         track.style.display = "flex";
         track.style.flexDirection = "column";
         track.style.alignItems = "center";
         track.style.gap = "44px";
         track.style.padding = "24px 16px";
-        for (var s = 0; s < 4; s++) {
-          var wrap = document.createElement("div");
-          wrap.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:340px;text-align:center";
-          kids.slice(s * 5, s * 5 + 5).forEach(function (k) {
-            k.style.position = "static";
-            k.style.transform = "none";
-            k.style.left = "auto";
-            k.style.top = "auto";
-            k.style.width = "auto";
-            k.style.maxWidth = "320px";
-            k.style.margin = "0 auto";
-            k.style.opacity = "1";
-            k.style.whiteSpace = "normal";
-            k.querySelectorAll("*").forEach(function (d) {
-              d.style.whiteSpace = "normal";
-              d.style.maxWidth = "100%";
-              d.style.opacity = "1";
-            });
-            wrap.appendChild(k);
+        kids.forEach(function (k) {
+          k.style.cssText += ";position:static !important;display:flex !important;flex-direction:column !important;align-items:center !important;gap:10px;width:100% !important;max-width:340px !important;height:auto !important;text-align:center;opacity:1 !important;transform:none !important";
+          k.querySelectorAll("*").forEach(function (d) {
+            d.style.position = "static";
+            d.style.transform = "none";
+            d.style.left = "auto";
+            d.style.top = "auto";
+            d.style.width = "auto";
+            d.style.maxWidth = "100%";
+            d.style.margin = "0 auto";
+            d.style.opacity = "1";
+            d.style.whiteSpace = "normal";
+            d.style.textAlign = "center";
           });
-          track.appendChild(wrap);
-        }
+        });
         var holder = track.parentElement;
-        if (holder) { holder.style.height = "auto"; holder.style.overflow = "visible"; }
+        if (holder) { holder.style.height = "auto"; holder.style.overflow = "visible"; holder.style.width = "100%"; holder.style.maxWidth = "100%"; }
+        if (holder && holder.parentElement) { holder.parentElement.style.width = "100%"; holder.parentElement.style.maxWidth = "100%"; holder.parentElement.style.overflow = "visible"; }
         bb.style.height = "auto";
         bb.style.overflow = "visible";
         var cont = bb.querySelector(".framer-1atygnk-container");

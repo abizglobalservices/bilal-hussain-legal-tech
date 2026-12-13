@@ -22,8 +22,12 @@
 [data-framer-name="Why Choose Us Section"] [data-framer-name="Center"],[data-framer-name="Why Choose Us Section"] [data-framer-name="Image Bg"]{display:none !important}
 [data-framer-name="Why Choose Us Part"]{gap:0 !important}
 [data-framer-name="Process Section"] *{opacity:1 !important;transform:none !important}
-[data-framer-name$="Section"] p{width:100% !important;max-width:100% !important;overflow-wrap:break-word !important;white-space:normal !important}
+[data-framer-name$="Section"] p{width:100% !important;max-width:calc(100vw - 44px) !important;overflow-wrap:break-word !important;white-space:normal !important}
 p span{display:inline !important}
+[data-framer-name="Process Section"] div{max-width:calc(100vw - 32px) !important}
+[data-framer-name="Blog Section"] div{max-width:calc(100vw - 32px) !important}
+.framer-1iavllp{width:100% !important;max-width:100% !important;overflow:visible !important}
+.framer-78306h{overflow:visible !important}
 [data-framer-name="Responsive Review Slider Section"] article *{max-width:100% !important}
 [data-framer-name="Process Bottom Block"],[data-framer-name="Process Content"]{height:auto !important;overflow:visible !important}
 [data-framer-name="Responsive Review Slider Section"] div{display:block !important;width:100% !important;max-width:100% !important;height:auto !important;overflow:visible !important;transform:none !important;position:static !important}
