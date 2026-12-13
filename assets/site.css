@@ -36,6 +36,8 @@ span{white-space:normal !important}
 [data-framer-name="Banner Section"]{padding-top:16px !important}
 [data-framer-name="Banner Ttile Block"]{position:relative !important;top:auto !important;left:auto !important;transform:none !important;margin:0 auto 20px !important;padding:0 16px !important;box-sizing:border-box !important}
 [data-framer-name="Banner Image"]{-webkit-mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important;mask-image:linear-gradient(to bottom, transparent 0, black 150px, black calc(100% - 80px), transparent 100%) !important}
+.framer-duikxf{width:min(300px,86vw) !important;height:min(300px,86vw) !important;aspect-ratio:1/1 !important;flex:none !important}
+[data-framer-name="Trust Bottom Block"]{max-width:100% !important;justify-content:center !important}
 [data-framer-name="Process Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name="Blog Section"] div{max-width:calc(100vw - 32px) !important}
 [data-framer-name$="Section"] div{max-width:100% !important}
