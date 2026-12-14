@@ -385,9 +385,7 @@
     document.querySelectorAll('[data-framer-name="Banner Image"]').forEach(function (b) {
       if (!dBanner && b.getBoundingClientRect().width > 0) dBanner = b;
     });
-    var dBtn = document.querySelector('[data-framer-name="Button Block"]');
-    var dBtnVisible = dBtn && dBtn.getBoundingClientRect().width > 0 && dBtn.getBoundingClientRect().height > 0;
-    if (dBanner && !dBtnVisible && !document.querySelector(".bh-hero-btns")) {
+    if (dBanner && !document.querySelector(".bh-hero-btns")) {
       var dw = document.createElement("div");
       dw.className = "bh-hero-btns bh-hero-btns-desktop";
       dw.innerHTML = '<a href="#case-review">Get free case review</a><a class="bh-hero-btns-alt" href="https://wa.me/923008455549" target="_blank" rel="noopener">WhatsApp Us</a>';
