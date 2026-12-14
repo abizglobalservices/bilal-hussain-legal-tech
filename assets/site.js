@@ -247,10 +247,11 @@
       ftr.parentNode.insertBefore(mf, ftr);
     }
     // Hero buttons: add them if the phone variant has none visible
-    var bannerImg = document.querySelector('[data-framer-name="Banner Image"]');
-    var btnBlock = document.querySelector('[data-framer-name="Button Block"]');
-    var btnVisible = btnBlock && btnBlock.getBoundingClientRect().width > 0;
-    if (bannerImg && !btnVisible && !document.querySelector(".bh-hero-btns")) {
+    var bannerImg = null;
+    document.querySelectorAll('[data-framer-name="Banner Image"]').forEach(function (b) {
+      if (!bannerImg && b.getBoundingClientRect().width > 0) bannerImg = b;
+    });
+    if (bannerImg && !document.querySelector(".bh-hero-btns")) {
       var wrap = document.createElement("div");
       wrap.className = "bh-hero-btns";
       wrap.innerHTML = '<a href="#case-review">Get free case review</a><a class="bh-hero-btns-alt" href="https://wa.me/923008455549" target="_blank" rel="noopener">WhatsApp Us</a>';

@@ -112,6 +112,10 @@ span{white-space:normal !important}
 .bh-mfooter-copy{font-family:Inter,sans-serif;font-size:14px;color:rgba(0,45,92,0.65);text-align:center;border-top:1px solid rgba(0,45,92,0.12);padding-top:18px;width:100%}
 .bh-mfooter-credit{font-family:Inter,sans-serif;font-size:14px;color:rgba(0,45,92,0.75);text-align:center}
 .bh-mfooter-credit a{color:rgb(219,141,20);font-weight:700;text-decoration:none}
+[data-framer-name="Blog Section"] span{opacity:1 !important;filter:none !important;transform:none !important}
+[data-framer-name="Blog Section"] p{opacity:1 !important;filter:none !important;transform:none !important;width:100% !important;max-width:100% !important;overflow:visible !important}
+[data-framer-name="Practice Areas Section"] div{max-width:100% !important}
+[data-framer-name="Case Results Item Bottom Block"]{flex-direction:column !important;align-items:flex-start !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
