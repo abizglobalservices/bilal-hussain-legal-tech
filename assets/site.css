@@ -90,6 +90,10 @@ span{white-space:normal !important}
 [data-framer-name="Blog Section"] article span{opacity:1 !important;filter:none !important;transform:none !important}
 [data-framer-name="Footer Content"],[data-framer-name="Footer Block"]{width:100% !important;max-width:100% !important;overflow:visible !important}
 [data-framer-name="Footer Top Left"]{width:100% !important;max-width:100% !important}
+[data-framer-name="Footer Block"] [data-framer-name="Container"]{width:100% !important;max-width:100% !important;padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
+.bh-footer-biglogo{width:100% !important;max-width:100% !important;margin:0 auto !important;align-items:center !important;box-sizing:border-box !important}
+.bh-footer-biglogo-img{height:140px !important;width:140px !important;min-width:140px !important}
+.bh-footer-biglogo-name{width:100% !important;max-width:100% !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
