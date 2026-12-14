@@ -229,6 +229,23 @@
     document.querySelectorAll(".ssr-variant").forEach(function (v) {
       if (window.getComputedStyle(v).display === "none") v.remove();
     });
+    // Mobile footer: replace the distorted Framer footer with a clean stacked one
+    var ftr = document.querySelector('[data-framer-name="Footer Block"]');
+    if (ftr && !document.querySelector(".bh-mfooter")) {
+      var mf = document.createElement("div");
+      mf.className = "bh-mfooter";
+      mf.innerHTML =
+        '<img class="bh-mfooter-logo" src="assets/logo.jpg" alt="Bilal Hussain Legal Tech">' +
+        '<div class="bh-mfooter-name">BILAL HUSSAIN LEGAL TECH</div>' +
+        '<div class="bh-mfooter-sec"><h4>QUICK LINKS</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="practice-areas.html">Practice Areas</a><a href="amnesty.html">Amnesty &amp; Immigration</a><a href="contact.html">Contact</a></div>' +
+        '<div class="bh-mfooter-sec"><h4>PRACTICE AREAS</h4><a href="practice-areas.html">FIA Matters</a><a href="practice-areas.html">Overseas Issues</a><a href="practice-areas.html">Criminal Matters</a><a href="practice-areas.html">Family Matters</a><a href="practice-areas.html">Taxation Matters</a></div>' +
+        '<div class="bh-mfooter-sec"><h4>TALK TO US</h4><a href="tel:+923008455549">+92 300 8455549</a><a href="mailto:bilaladvocate.sc@gmail.com">bilaladvocate.sc@gmail.com</a><span>Suit No. 01, 2nd Commercial Street, Phase II Ext., DHA, Karachi</span></div>' +
+        '<div class="bh-mfooter-sec"><h4>LEGAL</h4><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></div>' +
+        '<div class="bh-mfooter-copy">© 2026 Bilal Hussain Legal Tech. All rights reserved.</div>' +
+        '<div class="bh-mfooter-credit">Designed &amp; Developed By <a href="https://abizglobalservices.com" target="_blank" rel="noopener">ABIZ GLOBAL SERVICES</a></div>';
+      document.querySelectorAll('[data-framer-name="Footer Block"]').forEach(function (b) { b.style.display = "none"; });
+      ftr.parentNode.insertBefore(mf, ftr);
+    }
     // Hero buttons: add them if the phone variant has none visible
     var bannerImg = document.querySelector('[data-framer-name="Banner Image"]');
     var btnBlock = document.querySelector('[data-framer-name="Button Block"]');

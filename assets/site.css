@@ -103,6 +103,15 @@ span{white-space:normal !important}
 .bh-hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 16px 8px}
 .bh-hero-btns a{background:rgb(219,141,20);color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;text-decoration:none}
 .bh-hero-btns a.bh-hero-btns-alt{background:rgb(0,45,92)}
+.bh-mfooter{background:rgb(233,240,250);padding:40px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:26px;width:100%;box-sizing:border-box}
+.bh-mfooter-logo{width:140px;height:140px;border-radius:50%;object-fit:cover;display:block}
+.bh-mfooter-name{font-family:"Instrument Serif",serif;font-size:30px;letter-spacing:2px;color:rgb(0,45,92);text-align:center;line-height:1.15}
+.bh-mfooter-sec{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%}
+.bh-mfooter-sec h4{margin:0;font-family:Inter,sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;color:rgb(219,141,20)}
+.bh-mfooter-sec a,.bh-mfooter-sec span{font-family:Inter,sans-serif;font-size:16px;color:rgba(0,45,92,0.78);text-decoration:none;line-height:1.45}
+.bh-mfooter-copy{font-family:Inter,sans-serif;font-size:14px;color:rgba(0,45,92,0.65);text-align:center;border-top:1px solid rgba(0,45,92,0.12);padding-top:18px;width:100%}
+.bh-mfooter-credit{font-family:Inter,sans-serif;font-size:14px;color:rgba(0,45,92,0.75);text-align:center}
+.bh-mfooter-credit a{color:rgb(219,141,20);font-weight:700;text-decoration:none}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
