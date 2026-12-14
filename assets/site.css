@@ -259,3 +259,4 @@ form input,form select,form textarea{min-height:50px !important;width:100% !impo
 @media (max-width:809px){[data-framer-name="Footer Bottom"]{flex-direction:column !important;justify-content:center !important}.bh-footer-credit{text-align:center !important}}
 .framer-text em span{display:inline !important}
 .framer-text em{padding-right:3px}
+[data-framer-name="Case Results Section"] h2,[data-framer-name="Case Results Section"] p{overflow-wrap:normal !important;word-break:normal !important;hyphens:none !important}
