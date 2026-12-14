@@ -245,3 +245,8 @@ form input,form select,form textarea{min-height:50px !important;width:100% !impo
 
 .bh-wa{transition:opacity .45s ease,transform .45s ease}
 .bh-wa.bh-wa-hidden{opacity:0 !important;pointer-events:none !important;transform:translateY(12px)}
+.bh-footer-biglogo{width:100% !important;max-width:100% !important;margin:0 auto !important;display:flex !important;flex-direction:column !important;align-items:center !important;text-align:center !important;box-sizing:border-box !important}
+.bh-footer-biglogo-img{margin:0 auto !important}
+.bh-footer-biglogo-name{width:100% !important;text-align:center !important}
+[data-framer-name="Footer Content"]{align-items:stretch !important}
+.bh-footer-credit{width:100% !important;text-align:center !important;margin-top:10px !important}
