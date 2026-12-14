@@ -119,8 +119,8 @@ span{white-space:normal !important}
 [data-framer-name="Blog Info Top Block"]{flex-direction:column !important;align-items:flex-start !important;width:100% !important;overflow:visible !important}
 [data-framer-name="Blog Info Top Block"] div{width:100% !important;max-width:100% !important;overflow:visible !important}
 [data-framer-name="Blog Info Top Block"] p{text-align:left !important;white-space:normal !important}
-.bh-mfooter{padding-bottom:100px !important}
-.bh-mfooter-credit,.bh-footer-credit{padding-left:76px !important;padding-right:76px !important;box-sizing:border-box !important}
+.bh-mfooter{padding-bottom:36px !important}
+
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
@@ -242,3 +242,6 @@ form input,form select,form textarea{min-height:50px !important;width:100% !impo
 .bh-hero-btns a.bh-hero-btns-alt{background:rgb(0,45,92)}
 [data-framer-name="Why Choose Us Section"] [data-framer-name="Title"] p,[data-framer-name="Why Choose Us Section"] [data-framer-name="Number"] p{text-align:center !important}
 [data-framer-name="Why Choose Us Section"] [data-framer-name="Title Block"],[data-framer-name="Why Choose Us Section"] [data-framer-name="Number Block"]{justify-content:center !important;width:100% !important}
+
+.bh-wa{transition:opacity .45s ease,transform .45s ease}
+.bh-wa.bh-wa-hidden{opacity:0 !important;pointer-events:none !important;transform:translateY(12px)}

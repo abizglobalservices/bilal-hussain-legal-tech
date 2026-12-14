@@ -395,6 +395,19 @@
     }
   }
 
+  /* WhatsApp button fades out when the footer credit is on screen */
+  (function () {
+    var wa = document.querySelector(".bh-wa");
+    if (!wa || !("IntersectionObserver" in window)) return;
+    var credits = document.querySelectorAll(".bh-mfooter-credit,.bh-footer-credit");
+    if (!credits.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      var anyVisible = entries.some(function (e) { return e.isIntersecting; });
+      wa.classList.toggle("bh-wa-hidden", anyVisible);
+    }, { threshold: 0.15 });
+    credits.forEach(function (c) { io.observe(c); });
+  })();
+
   /* Navbar: fixed glass-blur bar over the page, no white strip */
   safe(function () {
     document.querySelectorAll('[data-framer-name="Header Block"]').forEach(function (hb) {
