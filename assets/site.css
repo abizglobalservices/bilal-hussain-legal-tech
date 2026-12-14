@@ -94,6 +94,15 @@ span{white-space:normal !important}
 .bh-footer-biglogo{width:100% !important;max-width:100% !important;margin:0 auto !important;align-items:center !important;box-sizing:border-box !important}
 .bh-footer-biglogo-img{height:140px !important;width:140px !important;min-width:140px !important}
 .bh-footer-biglogo-name{width:100% !important;max-width:100% !important}
+[data-framer-name="Footer Block"] [data-framer-name="Container"]{left:auto !important;transform:none !important;position:relative !important;margin:0 auto !important}
+[data-framer-name="Practice Areas Section"] a{display:flex !important;align-items:flex-start !important;gap:12px !important;width:100% !important}
+[data-framer-name="Practice Areas Section"] [data-framer-name="Title With Description Block"]{flex:1 1 0 !important;min-width:0 !important}
+[data-framer-name="Case Results Item Bottom Block"],[data-framer-name="Case Results Item Top Block"]{width:100% !important;max-width:100% !important}
+[data-framer-name="Case Results Section"] [data-framer-name="Title With Description Block"]{width:100% !important;max-width:100% !important}
+[data-framer-name="Blog Section"] article > div div{width:100% !important;max-width:100% !important;overflow:visible !important;justify-content:flex-start !important;text-align:left !important}
+.bh-hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 16px 8px}
+.bh-hero-btns a{background:rgb(219,141,20);color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;text-decoration:none}
+.bh-hero-btns a.bh-hero-btns-alt{background:rgb(0,45,92)}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}

@@ -229,6 +229,16 @@
     document.querySelectorAll(".ssr-variant").forEach(function (v) {
       if (window.getComputedStyle(v).display === "none") v.remove();
     });
+    // Hero buttons: add them if the phone variant has none visible
+    var bannerImg = document.querySelector('[data-framer-name="Banner Image"]');
+    var btnBlock = document.querySelector('[data-framer-name="Button Block"]');
+    var btnVisible = btnBlock && btnBlock.getBoundingClientRect().width > 0;
+    if (bannerImg && !btnVisible && !document.querySelector(".bh-hero-btns")) {
+      var wrap = document.createElement("div");
+      wrap.className = "bh-hero-btns";
+      wrap.innerHTML = '<a href="#case-review">Get free case review</a><a class="bh-hero-btns-alt" href="https://wa.me/923008455549" target="_blank" rel="noopener">WhatsApp Us</a>';
+      bannerImg.parentNode.insertBefore(wrap, bannerImg.nextSibling);
+    }
     // Process: rebuild absolute-positioned steps as stacked blocks
     var bb = document.querySelector('[data-framer-name="Process Bottom Block"]');
     if (bb) {
