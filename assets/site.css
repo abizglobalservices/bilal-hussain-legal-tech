@@ -47,7 +47,7 @@ span{white-space:normal !important}
 [data-framer-name="Number Block"]{width:auto !important;flex:none !important}
 [data-framer-name="Responsive Review Slider Section"] div{height:auto !important;min-height:0 !important}
 [data-framer-name="Responsive Review Slider Section"] article{justify-content:flex-start !important;min-height:0 !important}
-[data-framer-name="Trust Bottom Block"] > *{height:auto !important;width:100% !important;display:flex !important;justify-content:center !important;overflow:visible !important}
+[data-framer-name="Trust Bottom Block"] > *{height:auto !important;width:100% !important;overflow:visible !important}
 [data-framer-name="Trust Bottom Block"] *{overflow:visible !important}
 .framer-duikxf{width:min(280px,80vw) !important;height:min(280px,80vw) !important;aspect-ratio:1/1 !important;flex:none !important;margin:0 auto !important}
 [data-framer-name="Trust Section"]{overflow:visible !important;padding-bottom:64px !important}
@@ -65,6 +65,8 @@ span{white-space:normal !important}
 [data-framer-name="Case Study List"]{width:100% !important;max-width:100% !important;flex-direction:column !important;gap:18px !important}
 [data-framer-name="Stack"]{width:100% !important;max-width:100% !important;flex:none !important}
 [data-framer-name="Case Study Right"] img{width:100% !important;height:auto !important}
+[data-framer-name="Practice Areas Section"] [data-framer-name="Title Block"],[data-framer-name="Practice Areas Section"] [data-framer-name="Description Block"],[data-framer-name="Practice Area Section"] [data-framer-name="Title Block"],[data-framer-name="Practice Area Section"] [data-framer-name="Description Block"]{width:100% !important;max-width:100% !important}
+[data-framer-name="Practice Areas Section"] p,[data-framer-name="Practice Area Section"] p{width:100% !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}

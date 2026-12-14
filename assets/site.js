@@ -309,8 +309,7 @@
   safe(function () {
     var links = [
       ["Home", "index.html"], ["About", "about.html"], ["Practice Areas", "practice-areas.html"],
-      ["Amnesty & Immigration", "amnesty.html"], ["Your Advocate", "about.html"],
-      ["Legal Guides", "index.html#guides"], ["Contact", "contact.html"]
+      ["Amnesty & Immigration", "amnesty.html"], ["Contact", "contact.html"]
     ];
     var panel = document.createElement("nav");
     panel.className = "bh-mobile-menu";
