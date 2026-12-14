@@ -237,3 +237,8 @@ form label{display:block !important}
 form input,form select,form textarea{min-height:50px !important;width:100% !important}
 .bh-field{display:block;width:100%}
 @media (max-width:809px){.bh-logo{height:48px;width:48px}.bh-logo-header{height:42px;width:42px}.bh-wa span{display:none}.bh-wa{padding:14px}}
+.bh-hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:24px auto 10px}
+.bh-hero-btns a{background:rgb(219,141,20);color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none}
+.bh-hero-btns a.bh-hero-btns-alt{background:rgb(0,45,92)}
+[data-framer-name="Why Choose Us Section"] [data-framer-name="Title"] p,[data-framer-name="Why Choose Us Section"] [data-framer-name="Number"] p{text-align:center !important}
+[data-framer-name="Why Choose Us Section"] [data-framer-name="Title Block"],[data-framer-name="Why Choose Us Section"] [data-framer-name="Number Block"]{justify-content:center !important;width:100% !important}
