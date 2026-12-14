@@ -9,7 +9,12 @@
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn(e); } }
 
   function reveal(el, delay) {
-    if (!el.getClientRects().length) return;
+    var r0 = el.getBoundingClientRect();
+    if (!r0.width && !r0.height) {
+      var kid = el.querySelector("*");
+      var kr = kid ? kid.getBoundingClientRect() : null;
+      if (!kr || (!kr.width && !kr.height)) return;
+    }
     var mobile = window.innerWidth <= 809;
     if (mobile) {
       el.style.transition = "opacity .45s " + EASE + " " + (delay || 0) + "ms, transform .45s " + EASE + " " + (delay || 0) + "ms, filter .45s " + EASE + " " + (delay || 0) + "ms";
