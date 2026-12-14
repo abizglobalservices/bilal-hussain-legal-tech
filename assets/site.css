@@ -59,6 +59,12 @@ span{white-space:normal !important}
 [data-framer-name="Number Block"] div{width:auto !important;overflow:visible !important}
 [data-framer-name="Responsive Review Slider Section"] article{background:#ffffff !important;border:1px solid rgba(0,45,92,0.12) !important;border-radius:16px !important;width:100% !important;box-sizing:border-box !important;margin-bottom:18px !important}
 [data-framer-name="Responsive Review Slider Section"] article > div{width:100% !important;max-width:100% !important}
+[data-framer-name="Case Study Content"]{flex-direction:column !important;gap:24px !important}
+[data-framer-name="Case Study Left"],[data-framer-name="Case Study Right"]{width:100% !important;max-width:100% !important;flex:none !important}
+[data-framer-name="Case Study List Block"]{width:100% !important;max-width:100% !important}
+[data-framer-name="Case Study List"]{width:100% !important;max-width:100% !important;flex-direction:column !important;gap:18px !important}
+[data-framer-name="Stack"]{width:100% !important;max-width:100% !important;flex:none !important}
+[data-framer-name="Case Study Right"] img{width:100% !important;height:auto !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
