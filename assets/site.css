@@ -254,3 +254,6 @@ form input,form select,form textarea{min-height:50px !important;width:100% !impo
 [data-framer-name="Banner Image"]{margin-top:84px !important}
 [data-framer-name="Banner Ttile Block"]{top:6px !important}
 }
+[data-framer-name="Footer Bottom"]{display:flex !important;flex-direction:row !important;justify-content:space-between !important;align-items:center !important;width:100% !important;gap:16px !important;flex-wrap:wrap !important}
+.bh-footer-credit{width:auto !important;text-align:right !important;margin-top:0 !important;padding:0 !important}
+@media (max-width:809px){[data-framer-name="Footer Bottom"]{flex-direction:column !important;justify-content:center !important}.bh-footer-credit{text-align:center !important}}
