@@ -77,6 +77,13 @@ span{white-space:normal !important}
 [data-framer-name="Blog Section"] article{width:100% !important;box-sizing:border-box !important;overflow:visible !important}
 [data-framer-name="Blog Section"] article > div{width:100% !important;max-width:100% !important;padding-left:16px !important;padding-right:16px !important;box-sizing:border-box !important;overflow:visible !important}
 [data-framer-name="Blog Section"] article p{width:100% !important;max-width:100% !important;white-space:normal !important;overflow:visible !important}
+[data-framer-name="Practice Areas Content"]{flex-direction:column !important}
+[data-framer-name="Practice Area Right"],[data-framer-name="Practice Area Right Wrp"]{width:100% !important;max-width:100% !important;flex:none !important}
+[data-framer-name="Case Study List"] div{width:100% !important;max-width:100% !important}
+[data-framer-name="Case Study List"] p{width:100% !important;max-width:100% !important}
+[data-framer-name="Trust Bottom Block"]{padding-bottom:40px !important}
+[data-framer-name="Attorneys Info Bottom Block"]{width:100% !important;overflow:visible !important}
+[data-framer-name="Attorneys Info Bottom Block"] [data-framer-name="Stack"]{width:100% !important;flex:none !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}

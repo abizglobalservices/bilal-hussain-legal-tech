@@ -225,6 +225,10 @@
   /* Mobile restructure: stacked process steps, stacked guidance cards, text fit */
   safe(function () {
     if (window.innerWidth > 809) return;
+    // Drop breakpoint variants Framer hides at this width so nothing duplicates
+    document.querySelectorAll(".ssr-variant").forEach(function (v) {
+      if (window.getComputedStyle(v).display === "none") v.remove();
+    });
     // Process: rebuild absolute-positioned steps as stacked blocks
     var bb = document.querySelector('[data-framer-name="Process Bottom Block"]');
     if (bb) {
