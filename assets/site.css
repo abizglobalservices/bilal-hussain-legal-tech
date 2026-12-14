@@ -84,6 +84,12 @@ span{white-space:normal !important}
 [data-framer-name="Trust Bottom Block"]{padding-bottom:40px !important}
 [data-framer-name="Attorneys Info Bottom Block"]{width:100% !important;overflow:visible !important}
 [data-framer-name="Attorneys Info Bottom Block"] [data-framer-name="Stack"]{width:100% !important;flex:none !important}
+[data-framer-name="Button Block"]{position:relative !important;opacity:1 !important;display:flex !important;flex-wrap:wrap !important;gap:12px !important;justify-content:center !important;margin-top:20px !important}
+[data-framer-name="Button Block"] *{opacity:1 !important;filter:none !important}
+[data-framer-name="Case Results Section"] img{display:block !important;width:100% !important;height:auto !important;opacity:1 !important}
+[data-framer-name="Blog Section"] article span{opacity:1 !important;filter:none !important;transform:none !important}
+[data-framer-name="Footer Content"],[data-framer-name="Footer Block"]{width:100% !important;max-width:100% !important;overflow:visible !important}
+[data-framer-name="Footer Top Left"]{width:100% !important;max-width:100% !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
