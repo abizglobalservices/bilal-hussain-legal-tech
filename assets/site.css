@@ -70,6 +70,10 @@ span{white-space:normal !important}
 [data-framer-name="Why Choose Us Block"] [data-framer-name="Number Block"]{width:100% !important;justify-content:center !important;text-align:center !important}
 [data-framer-name="Why Choose Us Block"] [data-framer-name="Number"]{text-align:center !important;margin:0 auto !important}
 [data-framer-name="Why Choose Us Block"] [data-framer-name="Number"] p{text-align:center !important}
+[data-framer-name="Attorneys Info"]{width:100% !important;max-width:100% !important;padding:16px !important;box-sizing:border-box !important;overflow:visible !important}
+[data-framer-name="Attorneys Info Top Block"]{width:100% !important;overflow:visible !important}
+[data-framer-name="Attorneys Info"] [data-framer-name="Stack"]{flex:1 1 auto !important;min-width:0 !important;width:auto !important;overflow:visible !important}
+[data-framer-name="Attorneys Info"] p{text-align:left !important;white-space:normal !important;width:100% !important}
 [data-framer-name="Footer Menu Block"]{align-items:flex-start !important;text-align:left !important}
 [data-framer-name="Footer Menu Block"] *{text-align:left !important;justify-content:flex-start !important;align-items:flex-start !important}
 [data-framer-name="Container"]{padding-left:20px !important;padding-right:20px !important;box-sizing:border-box !important}
