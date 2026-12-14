@@ -250,3 +250,7 @@ form input,form select,form textarea{min-height:50px !important;width:100% !impo
 .bh-footer-biglogo-name{width:100% !important;text-align:center !important}
 [data-framer-name="Footer Content"]{align-items:stretch !important}
 .bh-footer-credit{width:100% !important;text-align:center !important;margin-top:10px !important}
+@media (min-width:810px){
+[data-framer-name="Banner Image"]{margin-top:84px !important}
+[data-framer-name="Banner Ttile Block"]{top:6px !important}
+}
